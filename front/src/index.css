@@ -27,6 +27,7 @@
   --text-primary:   var(--color-ink);
   --text-secondary: var(--color-gray);
   --text-accent:    var(--color-primary);
+  --text-accent-hover: var(--color-primary-dark);
 
   /* ===== BOTAO PRIMARIO ===== */
   --btn-primary-bg:            var(--color-primary);

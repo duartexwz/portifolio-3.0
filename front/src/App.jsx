@@ -3,6 +3,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import logo from './assets/perfil-site.jpg'
 import './App.css'
 import tecnologias from './data/tecnologias.json';
+import projetos from './data/projetos.json';
 import { useState } from 'react'
 
 
@@ -13,6 +14,15 @@ function App() {
   const tecnologiasFiltradas = categoriaAtiva === 'Todas'
     ? tecnologias
     : tecnologias.filter((tech) => tech.categoria === categoriaAtiva)
+
+  const categoriaProjetos = ['Todas', ...new Set(projetos.map((p) => p.categoria))]
+  const [categoriaProjetoAtiva, setCategoriaProjetoAtiva] = useState('Todas');
+
+  const projetosDestaques = projetos.filter((project) => project.destaque === true)
+  const destaquesFiltrados = categoriaProjetoAtiva === 'Todas'
+    ? projetos
+    : projetos.filter((project) => project.categoria === categoriaProjetoAtiva)
+
   return (
     <>
       <section id="nav">
@@ -141,7 +151,7 @@ function App() {
                     <div className="tecnologia-card" key={tech.id}>
                       <div className="name-tech">
                         <div className="name-sigla">
-                          <span>{tech.sigla}</span>
+                          <span id='initialTech'>{tech.sigla}</span>
                         </div>
                         <div className="name-title">
                           <h4>{tech.nome}</h4>
@@ -160,6 +170,110 @@ function App() {
                     </div>
                   ))}
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="sobre">
+          <div className="container-section">
+            <div className="container-sobre">
+              <div className="imagem-sobre">
+                <div className="image-sobre">
+                  <div className="imagem">
+                    <img src={logo} alt="Imagem de perfil do Dev" />
+                  </div>
+                </div>
+              </div>
+              <div className="content-sobre">
+                <div className="title-sobre">
+                  <p id="subtitle" >SOBRE MIM </p>
+                  <h2>Sou Mayckon, Desenvolvedor Full-Stack focado em soluções Reais e Escaláveis </h2>
+                  <p>
+                    Desenvolvedor Full-Stack especializado em criar sistemas web escaláveis com Python, PostgreSQL, JavaScript, React e TypeScript. Atuo de ponta a ponta — do banco de dados ao deploy — com experiência em e-commerces, agendamentos e reservas, sempre priorizando segurança, testes automatizados e alta disponibilidade.
+                  </p>
+                </div>
+                <div className="aditional-informations">
+                  <div className="detalhes">
+                    <span>LOCALIZAÇÃO</span>
+                    <p>Brasília, Brasil</p>
+                  </div>
+                  <div className="detalhes">
+                    <span>DISPONIBILIDADE</span>
+                    <p>Aberto a novos projetos</p>
+                  </div>
+                  <div className="detalhes">
+                    <span>EMAIL</span>
+                    <p>mayckonkennedy877@gmail.com</p>
+                  </div>
+                  <div className="detalhes">
+                    <span>IDIOMAS</span>
+                    <p>Português</p>
+                  </div>
+                </div>
+                <div className="convite">
+                  <button id="btnTrabalhar">Vamos trabalhar juntos <i className='fa-solid fa-arrow-right'></i></button>
+                  <button id="cvSobre">Baixar CV</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="projetosDestaques">
+          <div className="container-section">
+            <div className="container-projetos">
+              <div className="title-projetos">
+                <div className="left">
+                  <p id='subtitle'>PROJETOS</p>
+                  <h2>Projetos em Destaque</h2>
+                  <p>Uma sessão dos meus trabalhos mais recentes. Clique para ver o estudo do caso completo</p>
+                </div>
+                <div className="right">
+                  <a id="verTodos" href='#' target='_self'>
+                    Ver todos os projetos <i className='fa-solid fa-arrow-right'></i>
+                  </a>
+                </div>
+              </div>
+              <div className="filter-projetos">
+                {categoriaProjetos.map((categoriaProjeto) => (
+                  <span
+                    key={categoriaProjeto}
+                    className={`filtro ${categoriaProjetoAtiva === categoriaProjeto ? 'active-filter' : ''}`}
+                    onClick={() => setCategoriaProjetoAtiva(categoriaProjeto)}
+                  >
+                    {categoriaProjeto}
+                  </span>
+                ))}
+              </div>
+              <div className="container-destaques">
+                {destaquesFiltrados.slice(0,4).map((projects) => (
+                  <div className="destaque" key={projects.id}>
+                    <div className="card-image">
+                      <img src={projects.imagem} alt={`Capa do projeto ${projects.titulo}`} />
+                    </div>
+
+                    <div className="title-card">
+                      <h3>{projects.titulo}</h3>
+                      <p>{projects.subtitulo}</p>
+                    </div>
+
+                    <div className="tech-projects">
+                      {projects.tecnologias.slice(0, 3).map((tech) => (
+                        <span key={tech} className="project-tech">
+                          {tech}
+                        </span>
+                      ))}
+                      {projects.tecnologias.length > 3 && (
+                        <span className="project-tech">+{projects.tecnologias.length - 3}</span>
+                      )}
+                    </div>
+
+                    <div className="link-detalhe">
+                      <a href={`https://mayckondev.vercel.app/${projects.nome}`}>
+                        Ver estudo de caso <i className="fa-solid fa-arrow-right"></i>
+                      </a>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

@@ -4,7 +4,11 @@
     "slug": "anaclara-nails",
     "titulo": "Ana Clara Nail Design",
     "subtitulo": "Sistema de Agendamento Online e Gestão de Horários",
-    "categoria": "Web",
+    "categoria": "Sistemas",
+    "imagem": "../public/ana-clara-nails/home-2.png",
+    "imagens": [
+      "/projetos/anaclara-nails/capa.png"
+    ],
     "resumo": "Plataforma web de agendamento para nail designer com catálogo de modelos, reserva de horários sem colisão, pagamento do sinal de 50% via Mercado Pago e painel administrativo completo.",
     "cliente": "Ana Clara",
     "ano": "2026",
@@ -59,7 +63,11 @@
     "slug": "sistema-agendamento-coffito",
     "titulo": "Sistema de Reservas Institucionais — COFFITO",
     "subtitulo": "Solicitação, Análise e Acompanhamento de Reservas de Espaços",
-    "categoria": "Web",
+    "categoria": "Sistemas",
+    "imagem": "../public/agendamento-coffito/calendario_page.png",
+    "imagens": [
+      "/projetos/sistema-agendamento-coffito/capa.png"
+    ],
     "resumo": "Aplicação para solicitação, aprovação e acompanhamento de reservas de espaços institucionais do COFFITO, com fluxo público para solicitantes externos, painel interno e agenda em calendário.",
     "cliente": "COFFITO",
     "ano": "2026",
@@ -112,7 +120,11 @@
     "slug": "jpcroco-ecommerce",
     "titulo": "JpCroco Store",
     "subtitulo": "E-commerce Full Stack de Moda com Checkout, Frete e Rastreio",
-    "categoria": "Web",
+    "categoria": "Sistemas",
+    "imagem": "../public/jp-croco/page_catalogo.png",
+    "imagens": [
+      "/projetos/jpcroco-ecommerce/capa.png"
+    ],
     "resumo": "Loja virtual completa de moda com variações de cor e tamanho, sacola por usuário, frete calculado por CEP, pagamento via Mercado Pago com Pix automático, rastreio e painel admin com notificações push.",
     "cliente": "JpCroco",
     "ano": "2026",
@@ -167,7 +179,11 @@
     "slug": "confirmacao-presenca",
     "titulo": "Confirmação de Presença — Jantar de Noivado",
     "subtitulo": "Plataforma de RSVP com Área Administrativa",
-    "categoria": "Web",
+    "categoria": "Sistemas",
+    "imagem": "../public/confirme-presenca/home.png",
+    "imagens": [
+      "/projetos/confirmacao-presenca/capa.png"
+    ],
     "resumo": "Aplicação full stack para gerenciar as confirmações de presença de um evento, com formulário público de RSVP e área administrativa protegida por JWT.",
     "cliente": "Projeto Pessoal / Eventos",
     "ano": "2026",
@@ -216,7 +232,11 @@
     "slug": "portifolio-2-0",
     "titulo": "Portfólio Profissional 2.0",
     "subtitulo": "Plataforma Pessoal com Estudos de Caso e Animações",
-    "categoria": "UI/UX",
+    "categoria": "Websites",
+    "imagem": "../public/landing-page/home.png",
+    "imagens": [
+      "/projetos/portifolio-2-0/capa.png"
+    ],
     "resumo": "Site pessoal com seções de serviços, trajetória, tecnologias e portfólio interativo, com carrossel de imagens por projeto, animações de scroll e formulário de orçamento via WhatsApp.",
     "cliente": "Mayckon Duarte",
     "ano": "2026",
@@ -257,14 +277,18 @@
       "repositorio": "https://github.com/duartexwz/portifolio-2.0",
       "figma": ""
     },
-    "destaque": false
+    "destaque": true
   },
   {
     "id": 6,
     "slug": "agendamento-fisioterapia-coffito",
     "titulo": "Agendamento Saúde Ocupacional — COFFITO",
     "subtitulo": "Agendamento de Sessões com API Node.js e Persistência Serverless",
-    "categoria": "Web",
+    "categoria": "Sistemas",
+    "imagem": "/projetos/agendamento-fisioterapia-coffito/capa.png",
+    "imagens": [
+      "/projetos/agendamento-fisioterapia-coffito/capa.png"
+    ],
     "resumo": "Sistema de agendamento de sessões de fisioterapia e terapia ocupacional com front-end em JavaScript puro, calendário interativo, controle de vagas e API Node.js preparada para Docker e Vercel.",
     "cliente": "COFFITO / Demo",
     "ano": "2026",
@@ -306,14 +330,18 @@
       "repositorio": "https://github.com/duartexwz/agendamento-fisioterapia-coffito",
       "figma": ""
     },
-    "destaque": false
+    "destaque": true
   },
   {
     "id": 7,
     "slug": "landing-page",
     "titulo": "Landing Page de Alta Conversão",
     "subtitulo": "Página Institucional Responsiva e Otimizada",
-    "categoria": "Web",
+    "categoria": "Landing Pages",
+    "imagem": "../public/landing-page-2/home.png",
+    "imagens": [
+      "/projetos/landing-page/capa.png"
+    ],
     "resumo": "Landing page moderna focada em apresentação de serviços, performance de carregamento e captura de contatos.",
     "cliente": "Projeto Comercial",
     "ano": "2026",
@@ -323,9 +351,9 @@
     "plataforma": "Web",
     "metodologia": "Mobile-First",
     "tecnologias": [
-      "HTML5",
-      "CSS3",
-      "JavaScript"
+      "React",
+      "Python",
+      "PostgreSQL"
     ],
     "problema": {
       "descricao": "Negócios locais e prestadores de serviço precisam de presença digital rápida e objetiva para converter visitantes em leads sem distrações.",
@@ -335,7 +363,7 @@
       ]
     },
     "solucao": {
-      "descricao": "Desenvolvi uma interface leve em HTML, CSS e JavaScript puro com hierarquia visual clara, chamadas para ação estratégicas e carregamento instantâneo.",
+      "descricao": "Desenvolvi uma interface leve em React.js, Python e PostgreSQL com hierarquia visual clara, chamadas para ação estratégicas e carregamento instantâneo.",
       "entregas": [
         "Layout responsivo adaptado para mobile e desktop",
         "Código semântico otimizado para SEO e velocidade"
@@ -346,6 +374,6 @@
       "repositorio": "https://github.com/duartexwz/landing-page",
       "figma": ""
     },
-    "destaque": false
+    "destaque": true
   }
 ]
