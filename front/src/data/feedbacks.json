@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "cliente": "Ana Clara",
+    "cargo": "Nail Designer • Ana Clara Nail Design",
+    "iniciais": "AC",
+    "avaliacao": 5,
+    "comentario": "O sistema acabou com os choques de horário e a perda de tempo no WhatsApp. Hoje as clientes escolhem o modelo, pagam o sinal pelo site e eu acompanho toda a agenda pelo painel.",
+    "projetoSlug": "anaclara-nails"
+  },
+  {
+    "id": 2,
+    "cliente": "Equipe de TI & Operação",
+    "cargo": "Setor de Infraestrutura • COFFITO",
+    "iniciais": "CF",
+    "avaliacao": 5,
+    "comentario": "O fluxo de solicitação e o calendário centralizado trouxeram organização e rastreabilidade para as reservas dos espaços institucionais. Entrega bem estruturada e fácil de operar.",
+    "projetoSlug": "sistema-agendamento-coffito"
+  },
+  {
+    "id": 3,
+    "cliente": "João Pedro",
+    "cargo": "Fundador • JpCroco Store",
+    "iniciais": "JP",
+    "avaliacao": 5,
+    "comentario": "Saímos das vendas manuais para uma loja completa. O controle de estoque por tamanho, o cálculo de frete automático e a baixa via Pix agilizaram muito a nossa operação diária.",
+    "projetoSlug": "jpcroco-ecommerce"
+  },
+  {
+    "id": 4,
+    "cliente": "Maria Eduarda",
+    "cargo": "Organizadora • Evento Particular",
+    "iniciais": "ME",
+    "avaliacao": 5,
+    "comentario": "A plataforma de confirmação de presença facilitou demais o controle dos convidados. Tudo atualizado em tempo real e sem precisar ficar cruzando planilhas.",
+    "projetoSlug": "confirmacao-presenca"
+  }
+]
