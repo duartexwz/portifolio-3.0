@@ -1,5 +1,4 @@
 import Section from './Section.jsx';
-
 function NavBar() {
     return (
         <>
@@ -16,11 +15,11 @@ function NavBar() {
                     </div>
                     <div className="navegation">
                         <ul className="sections">
-                            <li className="section-item active">Home</li>
-                            <li className="section-item">Sobre mim</li>
-                            <li className="section-item">Tecnologias</li>
-                            <li className="section-item">Projetos</li>
-                            <li className="section-item">Contato</li>
+                            <li className="section-item "> <a href="#home" className='section-link active'>Home</a></li>
+                            <li className="section-item"> <a href="#sobre" className='section-link'>Sobre mim</a></li>
+                            <li className="section-item"> <a href="#tecnologias" className='section-link'>Tecnologias</a></li>
+                            <li className="section-item"> <a href="#projetosDestaques" className='section-link'>Projetos</a></li>
+                            <li className="section-item"> <a href="#contato" className='section-link'>Contato</a></li>
                         </ul>
                     </div>
                     <div className="button-cv">

@@ -11,7 +11,7 @@
   {
     "id": 2,
     "cliente": "Equipe de TI & Operação",
-    "cargo": "Setor de Infraestrutura • COFFITO",
+    "cargo": "Setor de Tecnologia da informação • COFFITO",
     "iniciais": "CF",
     "avaliacao": 5,
     "comentario": "O fluxo de solicitação e o calendário centralizado trouxeram organização e rastreabilidade para as reservas dos espaços institucionais. Entrega bem estruturada e fácil de operar.",
@@ -19,9 +19,9 @@
   },
   {
     "id": 3,
-    "cliente": "João Pedro",
+    "cliente": "Paulo Henrique",
     "cargo": "Fundador • JpCroco Store",
-    "iniciais": "JP",
+    "iniciais": "PH",
     "avaliacao": 5,
     "comentario": "Saímos das vendas manuais para uma loja completa. O controle de estoque por tamanho, o cálculo de frete automático e a baixa via Pix agilizaram muito a nossa operação diária.",
     "projetoSlug": "jpcroco-ecommerce"

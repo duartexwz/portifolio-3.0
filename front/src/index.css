@@ -65,6 +65,7 @@
   --font-body:    'Inter', sans-serif;
   --container:    1120px;
   --transition:   0.2s ease;
+  --lift: translateY(-3px); --ease: 0.3s ease-in-out; 
 
   /* ===== ESPAÇAMENTOS ===== */
   --padding-xs: 5px;
@@ -119,4 +120,9 @@ section{
   gap: 30px;
   display: flex;
   flex-direction: column;
+}
+
+#home #services,
+#tecnologias, #projetos, #feedbacks, #contato{
+  top: 20%;
 }

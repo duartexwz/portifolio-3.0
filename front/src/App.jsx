@@ -1,32 +1,48 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
 import NavBar from './components/layout/Navbar.jsx';
-import '@fortawesome/fontawesome-free/css/all.min.css';
-import './App.css'
 import SobreMim from './components/sections/SobreMim.jsx';
 import Services from './components/sections/Services.jsx';
 import Tecnologias from './components/sections/Tecnologias.jsx';
 import Destaques from './components/sections/Destaques.jsx';
 import Hero from './components/sections/Hero.jsx';
+import Projetos from './components/sections/Projetos.jsx';
 import FeedBack from './components/sections/Feedback.jsx';
-
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import './App.css';
+import ScrollToTop from './components/layout/ScrollToTop.jsx';
 
 function App() {
-
-
   return (
     <>
-
+    <ScrollToTop />
       <NavBar />
-
       <main id="page">
-        <Hero />
-        <Services />
-        <Tecnologias />
-        <SobreMim />
-        <Destaques />
-        <FeedBack />
+        <Routes>
+          <Route path="/" element={<Navigate to="/home" replace />} />
+          
+          <Route path="/home" element={
+            <>
+              <Hero />
+              <Services />
+              <Tecnologias />
+              <SobreMim />
+              <Destaques />
+              <FeedBack />
+            </>
+          } />
+
+          <Route path="/sobre" element={<SobreMim />} />
+          <Route path="/tecnologias" element={<Tecnologias />} />
+          <Route path="/destaques" element={<Destaques />} />
+          <Route path="/projetos" element={<Projetos />} />
+          <Route path="/contato" element={<FeedBack />} />
+          <Route path="/servicos" element={<Services />} />
+
+          <Route path="*" element={<h1>Página não encontrada</h1>} />
+        </Routes>
       </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

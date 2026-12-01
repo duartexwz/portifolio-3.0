@@ -56,7 +56,8 @@
       "repositorio": "https://github.com/duartexwz/anaclara-nails",
       "figma": ""
     },
-    "destaque": true
+    "destaque": true,
+    "principal": false
   },
   {
     "id": 2,
@@ -113,7 +114,8 @@
       "repositorio": "https://github.com/duartexwz/sistema-agendamento-coffito",
       "figma": ""
     },
-    "destaque": true
+    "destaque": true,
+    "principal": true
   },
   {
     "id": 3,
@@ -172,7 +174,8 @@
       "repositorio": "https://github.com/duartexwz/JpCroco",
       "figma": ""
     },
-    "destaque": true
+    "destaque": true,
+    "principal": false
   },
   {
     "id": 4,
@@ -225,7 +228,8 @@
       "repositorio": "https://github.com/duartexwz/confirmacao-presenca",
       "figma": ""
     },
-    "destaque": true
+    "destaque": true,
+    "principal": false
   },
   {
     "id": 5,
@@ -277,7 +281,8 @@
       "repositorio": "https://github.com/duartexwz/portifolio-2.0",
       "figma": ""
     },
-    "destaque": true
+    "destaque": true,
+    "principal": false
   },
   {
     "id": 6,
@@ -285,7 +290,7 @@
     "titulo": "Agendamento Saúde Ocupacional — COFFITO",
     "subtitulo": "Agendamento de Sessões com API Node.js e Persistência Serverless",
     "categoria": "Sistemas",
-    "imagem": "/projetos/agendamento-fisioterapia-coffito/capa.png",
+    "imagem": "../public/agendamento-fisioterapia-imgs/index-cliente.png",
     "imagens": [
       "/projetos/agendamento-fisioterapia-coffito/capa.png"
     ],
@@ -330,7 +335,8 @@
       "repositorio": "https://github.com/duartexwz/agendamento-fisioterapia-coffito",
       "figma": ""
     },
-    "destaque": true
+    "destaque": true,
+    "principal": false
   },
   {
     "id": 7,
@@ -374,6 +380,7 @@
       "repositorio": "https://github.com/duartexwz/landing-page",
       "figma": ""
     },
-    "destaque": true
+    "destaque": true,
+    "principal": false
   }
 ]
