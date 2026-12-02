@@ -1,7 +1,6 @@
 
 
 function ProjetoCard({titulo, subtitulo, imagem, tecnologias = [], nome, slug, categoria}) {
-    const linkSlug = slug || nome;
     return (
         <>
             <div className="destaque">
@@ -26,7 +25,7 @@ function ProjetoCard({titulo, subtitulo, imagem, tecnologias = [], nome, slug, c
                     )}
                 </div>
                 <div className="link-detalhe">
-                    <a href={`/projetos/${linkSlug}`} target='_self'>
+                    <a href={`/projetos/${slug}`} target='_self'>
                         Ver detalhes <i className='fa-solid fa-arrow-right'></i>
                     </a>
                 </div>

@@ -4,12 +4,13 @@ import SobreMim from './components/sections/SobreMim.jsx';
 import Services from './components/sections/Services.jsx';
 import Tecnologias from './components/sections/Tecnologias.jsx';
 import Destaques from './components/sections/Destaques.jsx';
-import Hero from './components/sections/Hero.jsx';
-import Projetos from './components/sections/Projetos.jsx';
+import Hero from './components/pages/Hero.jsx';
+import Projetos from './components/pages/Projetos.jsx';
 import FeedBack from './components/sections/Feedback.jsx';
+import ProjetosDetalhes from './components/pages/ProjetosDetalhes.jsx';
+import ScrollToTop from './components/layout/ScrollToTop.jsx';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
-import ScrollToTop from './components/layout/ScrollToTop.jsx';
 
 function App() {
   return (
@@ -37,8 +38,7 @@ function App() {
           <Route path="/projetos" element={<Projetos />} />
           <Route path="/contato" element={<FeedBack />} />
           <Route path="/servicos" element={<Services />} />
-
-          <Route path="*" element={<h1>Página não encontrada</h1>} />
+          <Route path="/projetos/:slug" element={<ProjetosDetalhes />} />
         </Routes>
       </main>
     </>

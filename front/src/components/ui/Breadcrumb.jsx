@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import '../ui/Breadcrumb.css';
+import '../../App.css';
 
 function Breadcrumb({ items }) {
     return (

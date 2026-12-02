@@ -23,9 +23,7 @@ function NavBar() {
                         </ul>
                     </div>
                     <div className="button-cv">
-                        <button className="btn-curriculo">
-                            Baixar CV
-                        </button>
+                        <button className="btn-curriculo"> <a className='download-curriculo' href="/Curriculo-Mayckon-Duarte.pdf" download='Curriculo-Mayckon-Duarte.pdf'>Baixar CV</a></button>
                     </div>
                 </nav>
             </Section>

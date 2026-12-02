@@ -14,29 +14,29 @@
   --color-dark:          #0D0F14;
 
   /* ===== BACKGROUNDS ===== */
-  --bg-page:          var(--color-surface);       
-  --bg-section:       var(--color-bg);            
-  --bg-card:          var(--color-surface);       
-  --bg-soft:          var(--color-primary-soft);  
-  --bg-accent:        var(--color-primary);       
-  --bg-dark:          var(--color-dark);          
-  --bg-dark-surface:  var(--color-surface-dark);  
+  --bg-page:          var(--color-surface);
+  --bg-section:       var(--color-bg);
+  --bg-card:          var(--color-surface);
+  --bg-soft:          var(--color-primary-soft);
+  --bg-accent:        var(--color-primary);
+  --bg-dark:          var(--color-dark);
+  --bg-dark-surface:  var(--color-surface-dark);
   --bg-input:         var(--color-bg);
   --bg-darl:          var(--color-ink);
+
   /* ===== TEXTO ===== */
-  --text-primary:   var(--color-ink);
-  --text-secondary: var(--color-gray);
-  --text-accent:    var(--color-primary);
+  --text-primary:      var(--color-ink);
+  --text-secondary:    var(--color-gray);
+  --text-accent:       var(--color-primary);
   --text-accent-hover: var(--color-primary-dark);
 
-  /* ===== BOTAO PRIMARIO ===== */
-  --btn-primary-bg:            var(--color-primary);
-  --btn-primary-text:          var(--color-surface);
-  --btn-primary-border:        var(--color-primary);
-  --btn-primary-hover-bg:      var(--color-primary-dark);
-  --btn-primary-hover-border:  var(--color-primary-dark);
+  /* ===== BOTOES ===== */
+  --btn-primary-bg:              var(--color-primary);
+  --btn-primary-text:            var(--color-surface);
+  --btn-primary-border:          var(--color-primary);
+  --btn-primary-hover-bg:        var(--color-primary-dark);
+  --btn-primary-hover-border:    var(--color-primary-dark);
 
-  /* ===== BOTAO SECUNDARIO ===== */
   --btn-secondary-bg:            var(--color-surface);
   --btn-secondary-text:          var(--color-ink);
   --btn-secondary-border:        var(--color-border-strong);
@@ -44,85 +44,138 @@
   --btn-secondary-hover-text:    var(--color-primary);
   --btn-secondary-hover-border:  var(--color-primary);
 
-  /* ===== BOTAO TERCIARIO ===== */
-  --btn-tertiary-bg:            var(--color-ink);
-  --btn-tertiary-text:          var(--color-surface);
-  --btn-tertiary-border:        var(--color-ink);
-  --btn-tertiary-hover-bg:      var(--color-primary);
-  --btn-tertiary-hover-border:  var(--color-primary);
+  --btn-tertiary-bg:             var(--color-ink);
+  --btn-tertiary-text:           var(--color-surface);
+  --btn-tertiary-border:         var(--color-ink);
+  --btn-tertiary-hover-bg:       var(--color-primary);
+  --btn-tertiary-hover-border:   var(--color-primary);
 
-  /* ===== BOTAO CLARO (fundo escuro) ===== */
-  --btn-light-bg:        var(--color-surface);
-  --btn-light-text:      var(--color-ink);
-  --btn-light-hover-bg:  var(--color-primary-soft);
+  --btn-light-bg:                var(--color-surface);
+  --btn-light-text:              var(--color-ink);
+  --btn-light-hover-bg:          var(--color-primary-soft);
 
   /* ===== TOKENS ===== */
-  --radius-sm:   8px;
-  --radius-md:   14px;
-  --radius-lg:   20px;
-  --radius-pill: 999px;
+  --radius-sm:    8px;
+  --radius-md:    14px;
+  --radius-lg:    20px;
+  --radius-pill:  999px;
   --font-heading: 'Poppins', 'Inter', sans-serif;
   --font-body:    'Inter', sans-serif;
   --container:    1120px;
   --transition:   0.2s ease;
-  --lift: translateY(-3px); --ease: 0.3s ease-in-out; 
+  --lift:         translateY(-3px);
+  --ease:         0.3s ease-in-out;
 
   /* ===== ESPAÇAMENTOS ===== */
-  --padding-xs: 5px;
-  --padding-sm: 10px;
+  --padding-xs:        5px;
+  --padding-sm:        10px;
   --padding-sm-button: 15px;
-  --padding-md: 25px;
-  --padding-lg: 35px;
-  --padding-xl: 45px;
+  --padding-md:        25px;
+  --padding-lg:        35px;
+  --padding-xl:        45px;
 
   /* ===== SOMBRAS ===== */
-  --shadow-xs: 0 1px 2px  rgba(18, 20, 26, 0.06);
-  --shadow-sm: 0 2px 8px  rgba(18, 20, 26, 0.08);
+  --shadow-xs: 0 1px 2px rgba(18, 20, 26, 0.06);
+  --shadow-sm: 0 2px 8px rgba(18, 20, 26, 0.08);
   --shadow-md: 0 8px 24px rgba(18, 20, 26, 0.12);
 
   /* ===== TAMANHOS DE TEXTO ===== */
-  --text-xs:  0.75rem;   
-  --text-sm:  0.875rem; 
-  --text-md:  1rem;     
-  --text-lg:  1.125rem;  
-  --text-xl:  1.5rem;    
-  --text-title-sm: 2.25rem;   
+  --text-xs:       0.75rem;
+  --text-sm:       0.875rem;
+  --text-md:       1rem;
+  --text-lg:       1.125rem;
+  --text-xl:       1.5rem;
+  --text-title-sm: 2.25rem;
   --text-title-md: 2.4rem;
   --text-title-lg: 4rem;
 }
 
-*{
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+/* ===== RESET & BASE ===== */
+* { padding: 0; margin: 0; box-sizing: border-box; }
+body { background-color: var(--bg-page); width: 100%; height: 100vh; overflow-y: auto; }
+body, p { font-family: var(--font-body); }
+p { font-size: var(--text-sm); color: var(--text-secondary); }
+h1, h2, h3, h4, h5 { font-family: var(--font-heading); }
+section { width: 100%; height: auto; }
+.container-section { max-width: var(--container); width: 100%; margin: 0 auto; }
+#page { overflow-y: auto; gap: 30px; display: flex; flex-direction: column; }
+#home #services, #tecnologias, #projetos, #feedbacks, #contato { top: 20%; }
+
+/* ===== UTILITÁRIOS COMPARTILHADOS ===== */
+.nav-bar, .section-header, .information-button, .container-servicos, .title-servicos,
+.services-group, .top, .center, .bottom, .container-tecnologias, .title-tecnologias,
+.filtros-tecnologias, .filter-projetos, .tech-card, .name-tech, .load-experience, .barra,
+.container-sobre, .title-sobre, .aditional-informations, .convite, .container-projetos,
+.title-projetos, .container-destaques, .card-image, .title-card, .tech-projects,
+.link-detalhe, .container-feedback, .title-feedback, .content-feedback, .card-feedback,
+.profile-client, .feedback-metrics, .cta-conversar { width: 100%; position: relative; }
+
+.navegation, .image-home, .image-contain, .image-sobre, .card-name, .card-icon,
+.name-sigla span, .circle-profile, .card-image, .check-icon {
+  display: flex; align-items: center; justify-content: center;
 }
 
-body{
-  background-color: var(--bg-page);
-  width: 100%;
-  height: 100vh;
-  overflow-y: auto;
+.service-card, .tecnologia-card, .destaque, .card-feedback, .feedback-form-card,
+.feedback-metrics, .sidebar-card, .pagination-link {
+  border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-md);
+}
+.tecnologia-card, .destaque, .card-feedback, .feedback-form-card, .feedback-metrics, .sidebar-card {
+  background-color: var(--bg-card);
 }
 
-section{
-  width: 100%;
-  height: auto;
+.section-item, .btn-curriculo, .projetos, .contato, .bottom a, .filtro, .tecnologia-card,
+#btnTrabalhar, #cvSobre, #verTodos, .link-detalhe a, .btn-feedbacks a, .card-feedback,
+.btn-cta-contato, .btn-primario, .btn-secundario, .links-button a, .pagination-link {
+  transition: var(--ease);
 }
 
-.container-section{
-  max-width: 1100px;
-  width: 100%;
-  margin: 0 auto;
+.section-link:hover, .btn-primario:hover, .btn-secundario:hover,
+.links-button a:hover, .pagination-link:hover { transform: var(--lift); }
+
+#subtitle, .subtitle, .cta-subtitle {
+  color: var(--text-accent); font-size: var(--text-xs); font-weight: 600;
 }
 
-#page{
-  overflow-y: auto;
-  gap: 30px;
-  display: flex;
-  flex-direction: column;
+.title-servicos h2, .title-tecnologias h2, .title-sobre h2,
+.left h2, .title-feedback .section-header h2 {
+  font-size: var(--text-title-sm); color: var(--text-primary);
 }
+.title-servicos h2, .title-tecnologias h2 { width: 30ch; }
+.title-servicos { padding: var(--padding-sm) 0; line-height: 1.5; }
+.title-tecnologias, .title-sobre, .title-projetos, .title-feedback, .container-feedback {
+  padding: var(--padding-md) 0;
+}
+.title-tecnologias { line-height: 1.5; }
+.title-sobre { line-height: 1.6; }
 
-#home #services,
-#tecnologias, #projetos, #feedbacks, #contato{
-  top: 20%;
+#home, #tecnologias, #projetosDestaques, .feedback-hero, .feedback-form-section {
+  background-color: var(--bg-section);
+}
+#servicos, #depoimentos, #feedback { background-color: var(--bg-page); }
+#depoimentos, #feedback { padding: var(--padding-md) 0; }
+
+.section-link:hover,
+.btn-curriculo:hover,
+.projetos:hover,
+.contato:hover,
+.bottom a:hover,
+.filtro:hover,
+.tecnologia-card:hover,
+#btnTrabalhar:hover,
+#cvSobre:hover,
+#verTodos:hover,
+.link-detalhe a:hover,
+.btn-feedbacks a:hover,
+.card-feedback:hover,
+.btn-cta-contato:hover,
+.btn-enviar-feedback:hover,
+.search-button:hover,
+.destaque:hover,
+.service-card:hover,
+.btn-primario:hover,
+.btn-secundario:hover,
+.links-button a:hover,
+.pagination-link:hover {
+  transform: var(--lift);
+  transition: var(--transition);
 }

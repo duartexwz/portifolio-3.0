@@ -39,7 +39,7 @@ function SobreMim() {
                     </div>
                     <div className="convite">
                         <button id="btnTrabalhar">Vamos trabalhar juntos <i className='fa-solid fa-arrow-right'></i></button>
-                        <button id="cvSobre">Baixar CV</button>
+                        <button id="cvSobre"> <a className='download-curriculo' href="/Curriculo-Mayckon-Duarte.pdf" download='Curriculo-Mayckon-Duarte.pdf'>Baixar CV</a></button>
                     </div>
                 </div>
             </div>
