@@ -1,0 +1,76 @@
+import Section from '../layout/Section.jsx';
+import { Link, useLocation } from 'react-router-dom'
+
+
+function FooterPage() {
+
+    const { pathname, hash} = useLocation();
+
+    const getLinkClasses = (targetHash) => {
+        if(pathname != '/home') return 'section-link '
+        
+        
+        const isCurrent = 
+            hash === targetHash ||
+            (targetHash === '#home' && (hash === '' || hash === '#home'));
+
+        return isCurrent ? 'section-link active' : 'section-link'
+        
+    }
+
+    return (
+        <Section id="footerPage">
+            <div className="container-footer">
+                <div className="card-info-footer">
+                    <Link to='/#home' className='name-nav-footer' style={{ textDecoration: 'none' }}>
+                        <div className="card-name-footer">
+                            <h4>MD</h4>
+                        </div>
+                        <div className="name-footer">
+                            <h3>Mayckon Duarte</h3>
+                            <p>Desenvolvedor Full-Stack</p>
+                        </div>
+                    </Link>
+                    <p>Criando experiências digitais com design e tecnologia.</p>
+                </div>
+                <div className="card-navigation-footer">
+                    <div className="navegation">
+                        <ul className="sections">
+                            <li className="section-footer ">
+                                <Link to='/home#home' className={getLinkClasses('#home')}>Home</Link>
+                            </li>
+                            <li className="section-footer">
+                                <Link to='/home#services' className={getLinkClasses('#services')}>Serviços</Link>
+                            </li>
+                            <li className="section-footer">
+                                <Link to='/home#tecnologias' className={getLinkClasses('#tecnologias')}>Tecnologias</Link>
+                            </li>
+                            <li className="section-footer">
+                                <Link to='/home#sobre' className={getLinkClasses('#sobre')}>Sobre</Link>
+                            </li>
+                            <li className="section-footer">
+                                <Link to='/home#projetosDestaques' className={getLinkClasses('#projetosDestaques')}>Detaques</Link>
+                            </li>
+                            <li className="section-footer">
+                                <Link to='/home#feedback' className={getLinkClasses('#feedback')}>FeedBack</Link>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div className="card-dev" id='cardDev'>
+                    <span className="links-span">
+                        <a href="https://github.com/duartexwz" className="github-link"><i className="fa-brands fa-github"></i></a>
+                    </span>
+                    <span className="links-span">
+                        <a href="https://linkedin.com/in/mayckon-dev" className="linkedin-link"><i className="fa-brands fa-linkedin"></i></a>
+                    </span>
+                    <span className="links-span">
+                        <a href="https://instagram.com/duarteexl._" className="insta-link"><i className="fa-brands fa-instagram"></i></a>
+                    </span>
+                </div>
+            </div>
+        </Section>
+    )
+}
+
+export default FooterPage

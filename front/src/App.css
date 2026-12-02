@@ -7,7 +7,7 @@ h1, h2, h3, h4, h5 { font-family: var(--font-heading); }
 section { width: 100%; height: auto; }
 .container-section { max-width: var(--container); width: 100%; margin: 0 auto; }
 #page { overflow-y: auto; gap: 30px; display: flex; flex-direction: column; }
-#home #services, #tecnologias, #projetos, #feedbacks, #contato { top: 20%; }
+#home #services, #tecnologias, #projetos, #feedbacks, #contato, #feedbackSection { top: 20%; }
 
 .nav-bar, .section-header, .information-button, .container-servicos, .title-servicos,
 .services-group, .top, .center, .bottom, .container-tecnologias, .title-tecnologias,
@@ -61,10 +61,11 @@ section { width: 100%; height: auto; }
 #servicos, #depoimentos, #feedback { background-color: var(--bg-page); }
 #depoimentos, #feedback { padding: var(--padding-md) 0; }
 
-.btn-primario, .links-button a.producao, .projetos, #btnTrabalhar, .btn-curriculo {
+.btn-primario, .links-button a.producao, .projetos,  #btnTrabalhar, .btn-curriculo, .contato{
   background-color: var(--btn-primary-bg); color: var(--btn-primary-text);
-  border: 1px solid var(--btn-primary-border);
+  border: 1px solid var(--btn-primary-border); text-decoration: none;
 }
+.projetos a{ text-decoration: none;  color: var(--btn-primary-text);}
 .btn-primario:hover, .links-button a.producao:hover, .projetos:hover, #btnTrabalhar:hover {
   background-color: var(--btn-primary-hover-bg); border-color: var(--btn-primary-hover-border);
   box-shadow: var(--shadow-sm);
@@ -587,3 +588,92 @@ section { width: 100%; height: auto; }
 .pagination-link span { display: block; font-size: var(--text-xs); color: var(--text-secondary); }
 .pagination-link strong { font-family: var(--font-heading); font-size: var(--text-sm); }
 .pagination-link.next { text-align: right; margin-left: auto; }
+
+#footerPage{ background-color: var(--bg-dark)}
+
+.container-footer{ width: 100%; padding: var(--padding-md) 0; display: flex; flex-direction: row; gap: 10px; justify-content: space-between;}
+
+.card-info-footer{width: 30%; padding: var(--padding-sm) 0; display: flex; flex-direction: column; gap: 10px;}
+
+.card-navigation-footer{ width: 40%; display: flex; align-items: center; justify-content: center;}
+
+.name-nav-footer{ display: flex; align-items: center; }
+.name-nav-footer { width: 100%; gap: 10px; color: var(--text-primary); }
+
+.card-name-footer {
+  width: 45px; height: 45px; border-radius: var(--radius-md);
+  color: var(--btn-primary-text); background-color: var(--bg-accent); font-size: var(--text-md);
+  display: flex; align-items: center; justify-content: center;
+}
+.name-footer h3 { font-size: var(--text-xl); color: vaR(--text-secondary); }
+.name-footer p { font-size: var(--text-xs); }
+
+.section-footer a{ color: var(--text-secondary) }
+
+#cardDev { width: 15% ; display: flex; flex-direction: row; align-items: center; justify-content: space-around; gap: 20px;}
+
+.links-span{ width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--text-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer}
+
+.links-span:hover{  border: 1px solid var(--text-accent); transition: var(--transition); transform: var(--lift) }
+.links-span a{ color: var(--text-secondary);}
+
+.links-span:hover a, .links-span:hover{ color: var(--text-accent); }
+
+
+.feedback-contain { width: 100%; display: grid; align-items: center; padding: var(--padding-md) 0;}
+
+.container-avaliacao{  width: 100%; display: flex; align-items: center; gap: 15px;  justify-content: space-between;}
+
+.title-feedback {width: 60%; }
+
+
+.card-avaliacao{ 
+  width: 30%; height: auto; background-color: var(--bg-page); border-radius: var(--radius-lg); padding: var(--padding-md);
+  border: 1px solid var(--btn-secondary-border); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; 
+  gap: 16px;
+}
+.feedback-introducao{ width: 100%; background-color: var(--bg-section)}
+
+.numero-avaliacao{ width: 100%; display: flex; gap: 20px; align-items: baseline}
+
+.numero-avaliacao h2{ font-size: var(--text-title-sm); color: var(--text-primary)}
+
+.numero-avaliacao p{ font-size: var(--text-lg); color: var(--text-secondary);}
+
+.estrelas{ width: 100%; display: flex; flex-direction: column; gap: 10px;}
+
+.content-feedback-page{ width: 100%; display: flex; padding: var(--padding-sm) 0;}
+
+.card-principal{ position: relative; overflow: hidden; background-color: var(--color-dark); border-radius: 24px; isolation: isolate;  display: flex; align-items: center; justify-content: center; padding: var(--padding-lg) var(--padding-xs);}
+
+.content-comentario-principal{ width: 70%}
+
+.comentario-card{ width: 70%;}
+
+.comentario-card p{ color: var(--color-border); font-size: var(--text-title-xs); font-style: italic; font-family: var(--font-body);}
+
+.cliente-dados h5{ color: var(--color-border)}
+
+.card-desenho { position: relative; width: 25%; min-width: 220px; height: 90%;  background-color: var(--color-surface-dark);border-radius: var(--radius-lg, 16px); align-items: center; display: flex; justify-content: center; flex-direction: column; padding: var(--padding-sm); gap: 10px;}
+
+.card-desenho::after { content: ''; position: absolute; z-index: -1;  width: 85%; height: 100%; background-color: var(--text-accent, #d91e26); border-radius: 60% 60% 0 40% / 50% 60% 0 30%;  bottom: -80px; right: -80px; transform: rotate(-12deg);}
+
+.fixed{ width: 50px;}
+.quote-card-container{ width: 100%; display: flex; gap: 15px; background-color: var(--color-dark); color: var(--color-border); padding: var(--padding-md); border-radius: 12px;  font-family: var(--font-body); font-style: italic; }
+
+.quote-icon { margin-bottom: 1.5rem; display: block;}
+
+
+.quote-author {  display: flex;  flex-direction: column;  gap: 0.25rem; font-size: var(--text-title-xs); font-weight:normal}
+
+.quote-author span {  font-size: 0.875rem;  color: #a1a1aa;}
+
+.avaliacao-card-principal{ padding: var(--padding-md) var(--padding-lg);}
+
+.cliente-principal{ display: flex; flex-direction: row; gap: 20px; padding: 0 var(--padding-xl); line-height: 1.5}
+
+.cliente-principal h5{ font-size: var(--text-lg)}
+
+.cliente-principal p { font-size: var(--text-md)}
+
+.inicial{ width: 60px; height: 60px; background-color: var(--text-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--text-xl); color: var(--color-border)}

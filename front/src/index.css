@@ -85,6 +85,7 @@
   --text-md:       1rem;
   --text-lg:       1.125rem;
   --text-xl:       1.5rem;
+  --text-title-xs: 1.5rem;
   --text-title-sm: 2.25rem;
   --text-title-md: 2.4rem;
   --text-title-lg: 4rem;
@@ -146,10 +147,10 @@ section { width: 100%; height: auto}
 .title-tecnologias { line-height: 1.5; }
 .title-sobre { line-height: 1.6; }
 
-#home, #tecnologias, #projetosDestaques, .feedback-hero, .feedback-form-section {
+#home, #tecnologias, #projetosDestaques,#feedbackSectionTop, .feedback-hero, .feedback-form-section {
   background-color: var(--bg-section);
 }
-#servicos, #depoimentos, #feedback { background-color: var(--bg-page); }
+#servicos, #depoimentos, #feedback, #sectionContentFeedback { background-color: var(--bg-page); }
 #depoimentos, #feedback { padding: var(--padding-md) 0; }
 
 .section-link:hover,

@@ -11,7 +11,8 @@ import ProjetosDetalhes from './components/pages/ProjetosDetalhes.jsx';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
 import ScrollToHash from './components/layout/ScrollToHash.jsx';
-
+import FooterPage from './components/ui/Footer.jsx';
+import FeedbackPage from './components/pages/FeedBacks.jsx';
 function App() {
   return (
     <>
@@ -23,15 +24,17 @@ function App() {
 
           <Route path="/home" element={
             <>
+            <FeedbackPage />
               <Hero />
               <Services />
               <Tecnologias />
               <SobreMim />
               <Destaques />
               <FeedBack />
+              <FooterPage />
             </>
-          } />
-
+          }
+          />
           <Route path="/sobre" element={<SobreMim />} />
           <Route path="/tecnologias" element={<Tecnologias />} />
           <Route path="/destaques" element={<Destaques />} />
@@ -41,8 +44,6 @@ function App() {
           <Route path="/projetos/:slug" element={<ProjetosDetalhes />} />
         </Routes>
       </main>
-
-
     </>
   );
 }

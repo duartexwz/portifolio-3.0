@@ -22,11 +22,9 @@ function ProjetosDetalhes() {
         return <ProjetoNaoEncontrado slugBuscado={slug} />;
     }
 
-    // Navegação anterior / próximo
     const projetoAnterior = currentIndex > 0 ? projetos[currentIndex - 1] : null;
     const proximoProjeto = currentIndex < projetos.length - 1 ? projetos[currentIndex + 1] : null;
 
-    // Outros projetos (até 3, excluindo o atual)
     const outrosProjetos = projetos
         .filter((item) => item.slug !== slug)
         .slice(0, 3);
@@ -183,7 +181,6 @@ function ProjetosDetalhes() {
                         </div>
                     )}
 
-                    {/* 03 - PROCESSO DE DESIGN / ARQUITETURA */}
                     {projeto.processo?.length > 0 && (
                         <div className="study-block">
                             <div className="title-informations">
@@ -206,7 +203,6 @@ function ProjetosDetalhes() {
                         </div>
                     )}
 
-                    {/* 04 - TELAS / PROTÓTIPOS */}
                     {projeto.telas?.length > 0 && (
                         <div className="study-block">
                             <div className="title-informations">
@@ -245,7 +241,6 @@ function ProjetosDetalhes() {
                         </div>
                     )}
 
-                    {/* 05 - RESULTADOS E MÉTRICAS */}
                     {projeto.resultados?.length > 0 && (
                         <div className="study-block">
                             <div className="title-informations">
@@ -277,7 +272,6 @@ function ProjetosDetalhes() {
                     )}
                 </div>
 
-                {/* SIDEBAR DIREITA (TECNOLOGIAS, LINKS E INFORMAÇÕES) */}
                 <aside className="sidebar-detalhes">
                     {projeto.tecnologias?.length > 0 && (
                         <div className="sidebar-card">
@@ -357,10 +351,8 @@ function ProjetosDetalhes() {
                 </aside>
             </div>
 
-            {/* BANNER CTA DE CONTATO */}
             <CardContato />
 
-            {/* OUTROS PROJETOS + PAGINAÇÃO ANTERIOR / PRÓXIMO */}
             {outrosProjetos.length > 0 && (
                 <div className="outros-projetos-section">
                     <div className="outros-projetos-header">

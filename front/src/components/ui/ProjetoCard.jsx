@@ -1,6 +1,6 @@
 
 
-function ProjetoCard({titulo, subtitulo, imagem, tecnologias = [], nome, slug, categoria}) {
+function ProjetoCard({titulo, subtitulo, imagem, tecnologias = [], slug, categoria}) {
     return (
         <>
             <div className="destaque">

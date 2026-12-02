@@ -1,9 +1,14 @@
 import SectionHeader from "../ui/SectionHeader";
 import Section from "../layout/Section";
-import feedbacksData from "/src/data/feedbacks.json";
 import CardContato from "../ui/CardContato";
+import FeedBackCard from "../ui/CardFeedback";
+import feedback from '../../data/feedbacks.json'
 
 function FeedBack() {
+
+    const destaquesFiltrados = feedback
+        .filter((f) => f.destaque === true)
+        .slice(0, 4)
     return (
         <Section id="feedback">
             <div className="title-feedback">
@@ -18,28 +23,15 @@ function FeedBack() {
                 </div>
             </div>
             <div className="content-feedback">
-                {feedbacksData.map(({ id, cliente, cargo, iniciais, avaliacao, comentario }) => (
-                    <div className="card-feedback" key={id}>
-                        <div className="avaliacao">
-                            {Array.from({ length: avaliacao }).map((_, index) => (
-                                <i key={index} className="fa-solid fa-star"></i>
-                            ))}
-                        </div>
-                        <div className="comentario">
-                            <p>{comentario}</p>
-                        </div>
-                        <div className="profile-client">
-                            <div className="left">
-                                <div className="circle-profile">
-                                    <span>{iniciais}</span>
-                                </div>
-                            </div>
-                            <div className="right">
-                                <h4>{cliente}</h4>
-                                <p>{cargo}</p>
-                            </div>
-                        </div>
-                    </div>
+                {destaquesFiltrados.map((feedbacks) =>(
+                    <FeedBackCard 
+                        key={feedbacks.id}
+                        avaliacao={feedbacks.avaliacao}
+                        comentario={feedbacks.comentario}
+                        iniciais={feedbacks.iniciais}
+                        cliente={feedbacks.cliente}
+                        cargo={feedbacks.cargo}
+                    />
                 ))}
             </div>
             <CardContato />
