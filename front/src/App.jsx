@@ -8,19 +8,19 @@ import Hero from './components/pages/Hero.jsx';
 import Projetos from './components/pages/Projetos.jsx';
 import FeedBack from './components/sections/Feedback.jsx';
 import ProjetosDetalhes from './components/pages/ProjetosDetalhes.jsx';
-import ScrollToTop from './components/layout/ScrollToTop.jsx';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
+import ScrollToHash from './components/layout/ScrollToHash.jsx';
 
 function App() {
   return (
     <>
-    <ScrollToTop />
+      <ScrollToHash />
       <NavBar />
       <main id="page">
         <Routes>
           <Route path="/" element={<Navigate to="/home" replace />} />
-          
+
           <Route path="/home" element={
             <>
               <Hero />
@@ -41,6 +41,8 @@ function App() {
           <Route path="/projetos/:slug" element={<ProjetosDetalhes />} />
         </Routes>
       </main>
+
+
     </>
   );
 }

@@ -90,18 +90,16 @@
   --text-title-lg: 4rem;
 }
 
-/* ===== RESET & BASE ===== */
 * { padding: 0; margin: 0; box-sizing: border-box; }
 body { background-color: var(--bg-page); width: 100%; height: 100vh; overflow-y: auto; }
 body, p { font-family: var(--font-body); }
 p { font-size: var(--text-sm); color: var(--text-secondary); }
 h1, h2, h3, h4, h5 { font-family: var(--font-heading); }
-section { width: 100%; height: auto; }
+section { width: 100%; height: auto}
 .container-section { max-width: var(--container); width: 100%; margin: 0 auto; }
 #page { overflow-y: auto; gap: 30px; display: flex; flex-direction: column; }
 #home #services, #tecnologias, #projetos, #feedbacks, #contato { top: 20%; }
 
-/* ===== UTILITÁRIOS COMPARTILHADOS ===== */
 .nav-bar, .section-header, .information-button, .container-servicos, .title-servicos,
 .services-group, .top, .center, .bottom, .container-tecnologias, .title-tecnologias,
 .filtros-tecnologias, .filter-projetos, .tech-card, .name-tech, .load-experience, .barra,

@@ -124,7 +124,6 @@ function ProjetosDetalhes() {
                 </div>
             </div>
 
-            {/* CAPA PRINCIPAL */}
             <div className="card-image-project">
                 <div className="imagem-card">
                     <img
@@ -135,10 +134,8 @@ function ProjetosDetalhes() {
                 </div>
             </div>
 
-            {/* CORPO PRINCIPAL (ESTUDO DE CASO + SIDEBAR) */}
             <div className="content-projetos-detalhes">
                 <div className="informations">
-                    {/* 01 - O PROBLEMA */}
                     {projeto.problema && (
                         <div className="study-block">
                             <div className="content-informations-project">
@@ -161,8 +158,6 @@ function ProjetosDetalhes() {
                             )}
                         </div>
                     )}
-
-                    {/* 02 - A SOLUÇÃO */}
                     {projeto.solucao && (
                         <div className="study-block">
                             <div className="title-informations">
