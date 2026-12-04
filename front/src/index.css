@@ -12,6 +12,7 @@
   --color-border:        #E6E7EB;
   --color-border-strong: #D5D7DD;
   --color-dark:          #0D0F14;
+  --star-avaliation:      #f59e0b;
 
   /* ===== BACKGROUNDS ===== */
   --bg-page:          var(--color-surface);
@@ -159,6 +160,7 @@ section { width: 100%; height: auto}
 .contato:hover,
 .bottom a:hover,
 .filtro:hover,
+.filtro-feedback:hover,
 .tecnologia-card:hover,
 #btnTrabalhar:hover,
 #cvSobre:hover,
@@ -174,7 +176,9 @@ section { width: 100%; height: auto}
 .btn-primario:hover,
 .btn-secundario:hover,
 .links-button a:hover,
-.pagination-link:hover {
+.pagination-link:hover,
+.marca-tag:hover:hover,
+.estrela-btn:hover {
   transform: var(--lift);
   transition: var(--transition);
 }

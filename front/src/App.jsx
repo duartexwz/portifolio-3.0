@@ -12,7 +12,9 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
 import ScrollToHash from './components/layout/ScrollToHash.jsx';
 import FooterPage from './components/ui/Footer.jsx';
-import FeedbackPage from './pages/FeedBacks.jsx';
+import FeedbackPage from './pages/FeedBacks.jsx'
+
+
 function App() {
   return (
     <>
@@ -24,7 +26,6 @@ function App() {
 
           <Route path="/home" element={
             <>
-            <FeedbackPage />
               <Hero />
               <Services />
               <Tecnologias />
@@ -42,6 +43,7 @@ function App() {
           <Route path="/contato" element={<FeedBack />} />
           <Route path="/servicos" element={<Services />} />
           <Route path="/projetos/:slug" element={<ProjetosDetalhes />} />
+          <Route path='/feedbacks' element={<FeedbackPage />} />
         </Routes>
       </main>
     </>

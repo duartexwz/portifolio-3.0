@@ -1,13 +1,18 @@
 
 
-function FeedBackCard({ id, avaliacao, comentario, iniciais, cliente, cargo }) {
+function FeedBackCard({ id, avaliacao, comentario, iniciais, cliente, cargo, categoria }) {
     return (
         <>
             <div className="card-feedback" key={id}>
                 <div className="avaliacao">
-                    {Array.from({ length: avaliacao }).map((_, index) => (
-                        <i key={index} className="fa-solid fa-star"></i>
-                    ))}
+                    <div className="avaliacao-estrelas">
+                        {Array.from({ length: avaliacao }).map((_, index) => (
+                            <i key={index} className="fa-solid fa-star"></i>
+                        ))}
+                    </div>
+                    <span className="categoria-feedback" key={id}>
+                        {categoria}
+                    </span>
                 </div>
                 <div className="comentario">
                     <p>{comentario}</p>

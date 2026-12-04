@@ -3,6 +3,8 @@ import Section from "../layout/Section";
 import CardContato from "../ui/CardContato";
 import FeedBackCard from "../ui/CardFeedback";
 import feedback from '../../data/feedbacks.json'
+import { Link } from 'react-router-dom';
+
 
 function FeedBack() {
 
@@ -17,9 +19,9 @@ function FeedBack() {
                     title='O que dizem sobre meu trabalho'
                 />
                 <div className="btn-feedbacks">
-                    <a id="verTodosFeedbacks" href='#'>
+                    <Link id="verTodosFeedbacks" to='/feedbacks'>
                         Ver todos os Feedbacks <i className='fa-solid fa-arrow-right'></i>
-                    </a>
+                    </Link>
                 </div>
             </div>
             <div className="content-feedback">
@@ -31,6 +33,7 @@ function FeedBack() {
                         iniciais={feedbacks.iniciais}
                         cliente={feedbacks.cliente}
                         cargo={feedbacks.cargo}
+                        categoria={feedbacks.categoria}
                     />
                 ))}
             </div>

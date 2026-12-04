@@ -5,6 +5,7 @@ import ProjetoCard from '../components/ui/ProjetoCard.jsx';
 import CardContato from '../components/ui/CardContato.jsx';
 import Breadcrumb from '../components/ui/Breadcrumb.jsx';
 import { useState } from 'react';
+import FooterPage from '../components/ui/Footer.jsx';
 
 function Projetos() {
     const categoriaProjetos = ['Todas', ...new Set(projetos.map((p) => p.categoria))];
@@ -79,7 +80,7 @@ function Projetos() {
                                     onClick={() => setCategoriaProjetoAtiva(categoriaProjetoAtiva === categoria ? 'Todas' : categoria)}
                                 >
                                     <p>{categoria}</p>
-                                    <p id='quantidadeCategoria'>
+                                    <p className={`quantidade ${categoriaProjetoAtiva === categoria ? 'active-quantidade' : ''}`}>
                                         {categoria === 'Todas'
                                             ? projetos.length
                                             : projetos.filter((project) => project.categoria === categoria).length}
@@ -150,11 +151,7 @@ function Projetos() {
                     <CardContato />
                 </div>
             </Section>
-            <Section id='footer-projetos'>
-                <footer>
-                    <p>© 2026 Mayckon Duarte. Todos os direitos reservados.</p>
-                </footer>
-            </Section>
+            <FooterPage />
         </>
 
     )
