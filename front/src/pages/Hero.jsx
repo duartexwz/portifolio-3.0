@@ -1,6 +1,6 @@
-import SectionHeader from '../ui/SectionHeader.jsx';
+import SectionHeader from '../components/ui/SectionHeader.jsx';
 import logo from '/src/assets/perfil-site.jpg'
-import Section from '../layout/Section.jsx';
+import Section from '../components/layout/Section.jsx';
 import { Link } from 'react-router-dom';
 
 

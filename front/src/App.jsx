@@ -4,15 +4,15 @@ import SobreMim from './components/sections/SobreMim.jsx';
 import Services from './components/sections/Services.jsx';
 import Tecnologias from './components/sections/Tecnologias.jsx';
 import Destaques from './components/sections/Destaques.jsx';
-import Hero from './components/pages/Hero.jsx';
-import Projetos from './components/pages/Projetos.jsx';
+import Hero from './pages/Hero.jsx';
+import Projetos from './pages/Projetos.jsx';
 import FeedBack from './components/sections/Feedback.jsx';
-import ProjetosDetalhes from './components/pages/ProjetosDetalhes.jsx';
+import ProjetosDetalhes from './pages/ProjetosDetalhes.jsx';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
 import ScrollToHash from './components/layout/ScrollToHash.jsx';
 import FooterPage from './components/ui/Footer.jsx';
-import FeedbackPage from './components/pages/FeedBacks.jsx';
+import FeedbackPage from './pages/FeedBacks.jsx';
 function App() {
   return (
     <>

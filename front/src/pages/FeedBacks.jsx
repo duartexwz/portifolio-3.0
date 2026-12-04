@@ -1,10 +1,10 @@
-import Section from '../layout/Section.jsx';
-import SectionHeader from '../ui/SectionHeader.jsx';
+import Section from '../components/layout/Section.jsx';
+import SectionHeader from '../components/ui/SectionHeader.jsx';
 import { Box, LinearProgress, Stack, Typography } from '@mui/material';
-import Breadcrumb from '../ui/Breadcrumb.jsx';
-import feedback from '../../data/feedbacks.json'
-import QuoteCard from '../ui/QuoteCard.jsx';
-import { CardFitLife } from '../ui/TelefoneCard.jsx';
+import Breadcrumb from '../components/ui/Breadcrumb.jsx';
+import feedback from '../data/feedbacks.json'
+import QuoteCard from '../components/ui/QuoteCard.jsx';
+import { CardFitLife } from '../components/ui/TelefoneCard.jsx';
 
 
 function FeedbackPage() {
@@ -36,7 +36,7 @@ function FeedbackPage() {
                             ]}
                         />
                         <div className="container-avaliacao">
-                            <div className="title-feedback">
+                            <div className="title-feedback-page">
                                 <SectionHeader
                                     subtitle='FEEDBACK DOS CLIENTES'
                                     title='O que meus clientes dizem sobre trabalhar comigo'

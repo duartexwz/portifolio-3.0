@@ -1,9 +1,9 @@
-import Breadcrumb from "../ui/Breadcrumb";
-import CardContato from "../ui/CardContato";
-import Section from "../layout/Section";
-import SectionHeader from "../ui/SectionHeader";
-import ProjetoCard from "../ui/ProjetoCard";
-import projetos from '../../data/projetos.json';
+import Breadcrumb from "../components/ui/Breadcrumb";
+import CardContato from "../components/ui/CardContato";
+import Section from "../components/layout/Section";
+import SectionHeader from "../components/ui/SectionHeader";
+import ProjetoCard from "../components/ui/ProjetoCard";
+import projetos from '../data/projetos.json';
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import ProjetoNaoEncontrado from './NotFound';

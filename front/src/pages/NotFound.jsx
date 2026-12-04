@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import projetos from '../../data/projetos.json';
-import ProjetoCard from '../ui/ProjetoCard.jsx';
-import FooterPage from '../ui/Footer.jsx';
+import projetos from '../data/projetos.json';
+import ProjetoCard from '../components/ui/ProjetoCard.jsx';
+import FooterPage from '../components/ui/Footer.jsx';
 
 function ProjetoNaoEncontrado({ slugBuscado }) {
     const [termo, setTermo] = useState('');

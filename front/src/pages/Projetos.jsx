@@ -1,9 +1,9 @@
-import SectionHeader from '../ui/SectionHeader.jsx';
-import Section from '../layout/Section.jsx';
-import projetos from '../../data/projetos.json';
-import ProjetoCard from '../ui/ProjetoCard.jsx';
-import CardContato from '../ui/CardContato.jsx';
-import Breadcrumb from '../ui/Breadcrumb.jsx';
+import SectionHeader from '../components/ui/SectionHeader.jsx';
+import Section from '../components/layout/Section.jsx';
+import projetos from '../data/projetos.json';
+import ProjetoCard from '../components/ui/ProjetoCard.jsx';
+import CardContato from '../components/ui/CardContato.jsx';
+import Breadcrumb from '../components/ui/Breadcrumb.jsx';
 import { useState } from 'react';
 
 function Projetos() {
