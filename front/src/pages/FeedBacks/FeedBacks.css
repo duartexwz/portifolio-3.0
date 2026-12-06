@@ -184,11 +184,13 @@
   font-size: var(--text-title-sm);
   color: var(--text-primary);
   line-height: 1;
+  width: auto;
 }
 
 .numero-avaliacao p {
   font-size: var(--text-lg);
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .estrelas {
@@ -504,8 +506,16 @@
     align-items: stretch;
   }
 
-  .card-avaliacao {
+  .title-feedback-page,
+  .card-avaliacao,
+  .sua-opiniao,
+  .adicionar-feedback {
+    width: 100%;
     min-width: 0;
+  }
+
+  .adicionar-feedback form {
+    width: 100%;
   }
 
   .feedback-metrics {
@@ -612,6 +622,11 @@
 
   .adicionar-feedback {
     padding: 18px 16px;
+  }
+
+  .grid-adicionar-feedback {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
 

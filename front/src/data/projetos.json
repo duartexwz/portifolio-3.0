@@ -5,7 +5,7 @@
     "titulo": "Ana Clara Nail Design",
     "subtitulo": "Sistema de Agendamento Online e Gestão de Horários",
     "categoria": "Sistemas",
-    "imagem": "../public/ana-clara-nails/home-2.png",
+    "imagem": "/ana-clara-nails/home-2.png",
     "imagens": [
       "/projetos/anaclara-nails/capa.png"
     ],
@@ -65,7 +65,7 @@
     "titulo": "Sistema de Reservas Institucionais — COFFITO",
     "subtitulo": "Solicitação, Análise e Acompanhamento de Reservas de Espaços",
     "categoria": "Sistemas",
-    "imagem": "../public/agendamento-coffito/calendario_page.png",
+    "imagem": "/agendamento-coffito/calendario_page.png",
     "imagens": [
       "/projetos/sistema-agendamento-coffito/capa.png"
     ],
@@ -123,7 +123,7 @@
     "titulo": "JpCroco Store",
     "subtitulo": "E-commerce Full Stack de Moda com Checkout, Frete e Rastreio",
     "categoria": "Sistemas",
-    "imagem": "../public/jp-croco/page_catalogo.png",
+    "imagem": "/jp-croco/page_catalogo.png",
     "imagens": [
       "/projetos/jpcroco-ecommerce/capa.png"
     ],
@@ -183,7 +183,7 @@
     "titulo": "Confirmação de Presença — Jantar de Noivado",
     "subtitulo": "Plataforma de RSVP com Área Administrativa",
     "categoria": "Sistemas",
-    "imagem": "../public/confirme-presenca/home.png",
+    "imagem": "/confirme-presenca/home.png",
     "imagens": [
       "/projetos/confirmacao-presenca/capa.png"
     ],
@@ -237,7 +237,7 @@
     "titulo": "Portfólio Profissional 2.0",
     "subtitulo": "Plataforma Pessoal com Estudos de Caso e Animações",
     "categoria": "Websites",
-    "imagem": "../public/landing-page/home.png",
+    "imagem": "/landing-page/home.png",
     "imagens": [
       "/projetos/portifolio-2-0/capa.png"
     ],
@@ -290,7 +290,7 @@
     "titulo": "Agendamento Saúde Ocupacional — COFFITO",
     "subtitulo": "Agendamento de Sessões com API Node.js e Persistência Serverless",
     "categoria": "Sistemas",
-    "imagem": "../public/agendamento-fisioterapia-imgs/index-cliente.png",
+    "imagem": "/agendamento-fisioterapia-imgs/index-cliente.png",
     "imagens": [
       "/projetos/agendamento-fisioterapia-coffito/capa.png"
     ],
@@ -344,7 +344,7 @@
     "titulo": "Landing Page de Alta Conversão",
     "subtitulo": "Página Institucional Responsiva e Otimizada",
     "categoria": "Landing Pages",
-    "imagem": "../public/landing-page-2/home.png",
+    "imagem": "/landing-page-2/home.png",
     "imagens": [
       "/projetos/landing-page/capa.png"
     ],

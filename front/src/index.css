@@ -450,7 +450,7 @@ img, svg { max-width: 100%; }
 }
 
 @media (max-width: 1024px) {
-  :is(.title-servicos h2, .title-tecnologias h2, .title-sobre h2, .left h2, .title-feedback .section-header h2, .not-found-header h1, .cta-left h2, .numero-avaliacao h2) {
+  :is(.title-servicos h2, .title-tecnologias h2, .title-sobre h2, .left h2, .title-feedback .section-header h2, .not-found-header h1, .cta-left h2) {
     font-size: 1.8rem;
     line-height: 1.25;
     width: 100%;
