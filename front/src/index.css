@@ -342,10 +342,14 @@ img, svg { max-width: 100%; }
 /* ==========================================================================
    SCROLL REVEAL E PARALLAX (COMPATÍVEL COM FIREFOX)
    ========================================================================== */
+.is-revealing {
+  transition: none !important;
+}
+
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(32px) scale(0.98);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transform: translateY(16px);
+  transition: opacity 0.42s ease-out, transform 0.42s ease-out;
 }
 .scroll-reveal.is-visible {
   opacity: 1;

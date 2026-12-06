@@ -43,7 +43,7 @@ function CardContato({ open, onClose }) {
 
         const urlWhatsapp = `https://wa.me/${numeroTelefone}?text=${encodeURIComponent(textoBase)}`;
 
-        window.open(urlWhatsapp, '_blank', 'noopener, noreferrer');
+        window.open(urlWhatsapp, '_blank', 'noopener,noreferrer');
 
     };
 

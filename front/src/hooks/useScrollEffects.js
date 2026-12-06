@@ -59,43 +59,47 @@ export function useScrollEffects(dependencia) {
         // Camadas que já possuem transform no CSS e recebem a variável
         // --parallax-y (mantém o visual/rotação exatamente como estava).
         const camadasComVariavel = [
-          { seletor: '.image-contain', forca: 45 },
-          { seletor: '.image-sobre', forca: 45 },
-          { seletor: '.card-desenho', forca: 45 },
+          { seletor: '.image-contain', forca: 32 },
+          { seletor: '.image-sobre', forca: 32 },
+          { seletor: '.card-desenho', forca: 32 },
         ];
 
-        // Blocos que ganham um parallax sutil e direto (sem conflito com
-        // as animações de entrada, pois não aparecem no seletor de reveal).
+        // Blocos que ganham um parallax sutil e direto.
         const camadasDiretas = [
-          { seletor: '.title-servicos, .title-tecnologias, .title-projetos, .title-feedback', forca: 8 },
-          { seletor: '.graphics, .graphics-projeto', forca: 10 },
-          { seletor: '.card-avaliacao, .not-found-header', forca: 10 },
-          { seletor: '.resumo-confianca', forca: 12 },
-          { seletor: '.card-image-project', forca: 16 },
+          { seletor: '.title-servicos, .title-tecnologias, .title-projetos, .title-feedback', forca: 6 },
+          { seletor: '.graphics, .graphics-projeto', forca: 8 },
+          { seletor: '.card-avaliacao, .not-found-header', forca: 8 },
+          { seletor: '.resumo-confianca', forca: 10 },
+          { seletor: '.card-image-project', forca: 12 },
         ];
 
         function agendarRefresh() {
           window.clearTimeout(refreshTimer);
           refreshTimer = window.setTimeout(() => {
             if (ativo) ScrollTrigger.refresh();
-          }, 120);
+          }, 40);
         }
 
         /**
-         * Revela elementos quando entram na viewport, com stagger entre
-         * itens do mesmo grupo. Limpa o transform no fim para não interferir
-         * nos hovers definidos no CSS.
+         * Revela elementos quando entram na viewport, desabilitando
+         * temporariamente CSS transitions para evitar lag/conflito com GSAP.
          */
         function animarReveal(elementos) {
-          gsap.to(elementos, {
+          const lista = Array.isArray(elementos) ? elementos : [elementos];
+          lista.forEach((el) => el.classList.add('is-revealing'));
+
+          gsap.to(lista, {
             opacity: 1,
             y: 0,
-            scale: 1,
-            duration: 0.65,
-            ease: 'power2.out',
-            stagger: 0.06,
-            overwrite: true,
-            onComplete: () => gsap.set(elementos, { clearProps: 'transform' }),
+            duration: 0.42,
+            ease: 'power3.out',
+            stagger: { amount: 0.14, from: 'start' },
+            force3D: true,
+            overwrite: 'auto',
+            onComplete: () => {
+              lista.forEach((el) => el.classList.remove('is-revealing'));
+              gsap.set(lista, { clearProps: 'transform,opacity,willChange' });
+            },
           });
         }
 
@@ -110,16 +114,13 @@ export function useScrollEffects(dependencia) {
 
           // Mede antes de aplicar o estado inicial para não considerar o
           // deslocamento do próprio reveal.
-          const limite = window.innerHeight * 0.9;
+          const limite = window.innerHeight * 0.96;
           const naTela = [];
           const abaixo = [];
 
           novos.forEach((el) => {
             const topo = el.getBoundingClientRect().top;
 
-            // Elementos acima da viewport (ex.: cards que chegaram do
-            // Supabase depois de o usuário rolar) devem ficar visíveis,
-            // não aguardar um onEnter que nunca aconteceria.
             if (topo < 0) return;
 
             if (topo < limite) naTela.push(el);
@@ -129,18 +130,19 @@ export function useScrollEffects(dependencia) {
           const paraEsconder = naTela.concat(abaixo);
           if (!paraEsconder.length) return true;
 
+          paraEsconder.forEach((el) => el.classList.add('is-revealing'));
+
           gsap.set(paraEsconder, {
             opacity: 0,
-            y: 32,
-            scale: 0.98,
-            transformOrigin: '50% 50%',
+            y: 16,
+            willChange: 'transform, opacity',
           });
 
           if (naTela.length) animarReveal(naTela);
 
           if (abaixo.length) {
             ScrollTrigger.batch(abaixo, {
-              start: 'top 90%',
+              start: 'top 96%',
               once: true,
               onEnter: (batch) => animarReveal(batch),
             });
@@ -149,11 +151,6 @@ export function useScrollEffects(dependencia) {
           return true;
         }
 
-        /**
-         * Parallax das camadas decorativas (mantém a rotação/estilo do CSS).
-         * A variável é animada no elemento pai; o CSS aplica os multiplicadores
-         * de profundidade que já existiam.
-         */
         function iniciarParallaxVariavel() {
           let criou = false;
 
@@ -172,7 +169,7 @@ export function useScrollEffects(dependencia) {
                     trigger: el,
                     start: 'top bottom',
                     end: 'bottom top',
-                    scrub: 0.6,
+                    scrub: 0.25,
                     invalidateOnRefresh: true,
                   },
                 }
@@ -185,10 +182,6 @@ export function useScrollEffects(dependencia) {
           return criou;
         }
 
-        /**
-         * Parallax direto em blocos de conteúdo. Movimento discreto (8–16px)
-         * para dar profundidade sem alterar o layout ou o design.
-         */
         function iniciarParallaxDireto() {
           let criou = false;
 
@@ -207,7 +200,7 @@ export function useScrollEffects(dependencia) {
                     trigger: el,
                     start: 'top bottom',
                     end: 'bottom top',
-                    scrub: 0.6,
+                    scrub: 0.25,
                     invalidateOnRefresh: true,
                   },
                 }
@@ -220,10 +213,6 @@ export function useScrollEffects(dependencia) {
           return criou;
         }
 
-        /**
-         * Garante um novo cálculo do ScrollTrigger quando imagens que ainda
-         * não carregaram mudarem a altura da página.
-         */
         function observarImagens() {
           gsap.utils.toArray('img', raiz).forEach((img) => {
             if (imagensObservadas.has(img)) return;
@@ -249,17 +238,11 @@ export function useScrollEffects(dependencia) {
           }
         }
 
-        // O ScrollTrigger considera mudanças de altura em mobile (barra de
-        // endereço) como resize; isso evita saltos indesejados.
         ScrollTrigger.config({ ignoreMobileResize: true });
 
-        // Primeira passada da rota atual.
         sincronizarNovosElementos();
         ScrollTrigger.refresh();
 
-        // Conteúdo assíncrono (feedbacks do Supabase, filtros, etc.).
-        // O wrapper vinculado ao contexto do matchMedia garante que as
-        // animações criadas depois também sejam revertidas corretamente.
         const atualizarComContexto = mediaContext.add(null, () => {
           if (!ativo) return;
           sincronizarNovosElementos();
@@ -273,12 +256,11 @@ export function useScrollEffects(dependencia) {
           if (!adicionouNos) return;
 
           window.clearTimeout(mutationTimer);
-          mutationTimer = window.setTimeout(atualizarComContexto, 120);
+          mutationTimer = window.setTimeout(atualizarComContexto, 30);
         });
 
         observer.observe(raiz, { childList: true, subtree: true });
 
-        // Recalcula quando fontes/imagens terminam de carregar.
         const aoCarregarJanela = () => agendarRefresh();
         window.addEventListener('load', aoCarregarJanela, { once: true });
 
@@ -288,14 +270,13 @@ export function useScrollEffects(dependencia) {
           });
         }
 
-        // O `context` do matchMedia é revertido automaticamente ao trocar de
-        // rota/tema de movimento; ainda assim limpamos listeners e observer.
         return () => {
           ativo = false;
           window.clearTimeout(refreshTimer);
           window.clearTimeout(mutationTimer);
           observer?.disconnect();
           window.removeEventListener('load', aoCarregarJanela);
+          raiz.querySelectorAll('.is-revealing').forEach((el) => el.classList.remove('is-revealing'));
         };
       });
 

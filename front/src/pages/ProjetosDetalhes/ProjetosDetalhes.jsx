@@ -42,6 +42,15 @@ function ProjetosDetalhes() {
             ? [projeto.solucao.entregas]
             : [];
 
+    const linkProducao = projeto.links?.producao || projeto.producao || '';
+    const linkGithub =
+        projeto.links?.repositorio ||
+        projeto.links?.github ||
+        projeto.repositorio ||
+        projeto.github ||
+        '';
+    const linkFigma = projeto.links?.figma || projeto.figma || '';
+
     return (
         <Section id="projetosDetalhes">
             <div className="container-projetos">
@@ -65,35 +74,43 @@ function ProjetosDetalhes() {
                     />
                 </div>
 
-                <div className="links-button">
-                    <a
-                        href={projeto.links?.producao || projeto.producao || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="producao"
-                    >
-                        Ver em produção
-                        <i className="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <a
-                        href={projeto.links?.github || projeto.github || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="github"
-                    >
-                        Código no GitHub
-                        <i className="fa-brands fa-github"></i>
-                    </a>
-                    <a
-                        href={projeto.links?.figma || projeto.figma || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="figma"
-                    >
-                        Protótipo no Figma
-                        <i className="fa-brands fa-figma"></i>
-                    </a>
-                </div>
+                {(linkProducao || linkGithub || linkFigma) && (
+                    <div className="links-button">
+                        {linkProducao && (
+                            <a
+                                href={linkProducao}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="producao"
+                            >
+                                Ver em produção
+                                <i className="fa-solid fa-arrow-right"></i>
+                            </a>
+                        )}
+                        {linkGithub && (
+                            <a
+                                href={linkGithub}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="github"
+                            >
+                                Código no GitHub
+                                <i className="fa-brands fa-github"></i>
+                            </a>
+                        )}
+                        {linkFigma && (
+                            <a
+                                href={linkFigma}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="figma"
+                            >
+                                Protótipo no Figma
+                                <i className="fa-brands fa-figma"></i>
+                            </a>
+                        )}
+                    </div>
+                )}
 
                 <div className="graphics-projeto">
                     <div id="graphicProjeto1" className="graphic-projeto">
@@ -228,9 +245,9 @@ function ProjetosDetalhes() {
                                 ))}
                             </div>
 
-                            {projeto.links?.figma && (
+                            {linkFigma && (
                                 <a
-                                    href={projeto.links.figma}
+                                    href={linkFigma}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="link-figma-full"
@@ -287,29 +304,29 @@ function ProjetosDetalhes() {
                         </div>
                     )}
 
-                    {(projeto.links?.producao || projeto.links?.github || projeto.links?.figma) && (
+                    {(linkProducao || linkGithub || linkFigma) && (
                         <div className="sidebar-card">
                             <h4>Links do projeto</h4>
                             <ul className="sidebar-links">
-                                {projeto.links?.producao && (
+                                {linkProducao && (
                                     <li>
-                                        <a href={projeto.links.producao} target="_blank" rel="noopener noreferrer">
+                                        <a href={linkProducao} target="_blank" rel="noopener noreferrer">
                                             <span><i className="fa-solid fa-globe"></i> Site em produção</span>
                                             <i className="fa-solid fa-arrow-up-right-from-square"></i>
                                         </a>
                                     </li>
                                 )}
-                                {projeto.links?.github && (
+                                {linkGithub && (
                                     <li>
-                                        <a href={projeto.links.github} target="_blank" rel="noopener noreferrer">
+                                        <a href={linkGithub} target="_blank" rel="noopener noreferrer">
                                             <span><i className="fa-brands fa-github"></i> Repositório</span>
                                             <i className="fa-solid fa-arrow-up-right-from-square"></i>
                                         </a>
                                     </li>
                                 )}
-                                {projeto.links?.figma && (
+                                {linkFigma && (
                                     <li>
-                                        <a href={projeto.links.figma} target="_blank" rel="noopener noreferrer">
+                                        <a href={linkFigma} target="_blank" rel="noopener noreferrer">
                                             <span><i className="fa-brands fa-figma"></i> Protótipo Figma</span>
                                             <i className="fa-solid fa-arrow-up-right-from-square"></i>
                                         </a>
