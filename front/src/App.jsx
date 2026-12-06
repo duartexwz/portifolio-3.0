@@ -13,6 +13,7 @@ import ScrollToHash from './components/layout/ScrollToHash.jsx';
 import FooterPage from './components/ui/Footer/Footer.jsx';
 import FeedbackPage from './pages/FeedBacks/FeedBacks.jsx';
 import { useScrollEffects } from './hooks/useScrollEffects.js';
+import ScrollToTop from './components/layout/ScrollToTop.jsx';
 
 function App() {
   const { pathname } = useLocation();
@@ -21,6 +22,7 @@ function App() {
   return (
     <>
       <ScrollToHash />
+      <ScrollToTop />
       <NavBar />
       <main id="page">
         <Routes>

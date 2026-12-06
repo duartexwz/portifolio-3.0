@@ -29,7 +29,6 @@ export function useScrollEffects(dependencia) {
 
         let ativo = true;
         let refreshTimer = 0;
-        let mutationTimer = 0;
         let observer;
 
         const seletorReveal = [
@@ -59,9 +58,9 @@ export function useScrollEffects(dependencia) {
         // Camadas que já possuem transform no CSS e recebem a variável
         // --parallax-y (mantém o visual/rotação exatamente como estava).
         const camadasComVariavel = [
-          { seletor: '.image-contain', forca: 32 },
-          { seletor: '.image-sobre', forca: 32 },
-          { seletor: '.card-desenho', forca: 32 },
+          { seletor: '.image-contain', forca: 24 },
+          { seletor: '.image-sobre', forca: 24 },
+          { seletor: '.card-desenho', forca: 24 },
         ];
 
         // Blocos que ganham um parallax sutil e direto.
@@ -77,29 +76,40 @@ export function useScrollEffects(dependencia) {
           window.clearTimeout(refreshTimer);
           refreshTimer = window.setTimeout(() => {
             if (ativo) ScrollTrigger.refresh();
-          }, 40);
+          }, 100);
         }
 
         /**
-         * Revela elementos quando entram na viewport, desabilitando
-         * temporariamente CSS transitions para evitar lag/conflito com GSAP.
+         * Revela elementos quando entram na viewport com fade-in leve,
+         * desabilitando CSS transitions apenas durante a animação.
          */
         function animarReveal(elementos) {
           const lista = Array.isArray(elementos) ? elementos : [elementos];
+          if (!lista.length) return;
+
+          const finalizar = () => {
+            lista.forEach((el) => el.classList.remove('is-revealing'));
+            if (ativo) {
+              gsap.set(lista, { clearProps: 'transform,opacity,willChange' });
+            }
+          };
+
           lista.forEach((el) => el.classList.add('is-revealing'));
+          gsap.set(lista, { willChange: 'transform, opacity' });
 
           gsap.to(lista, {
             opacity: 1,
             y: 0,
-            duration: 0.42,
-            ease: 'power3.out',
-            stagger: { amount: 0.14, from: 'start' },
+            duration: 0.6,
+            ease: 'power2.out',
+            stagger:
+              lista.length > 1
+                ? { amount: Math.min(lista.length * 0.055, 0.22), from: 'start' }
+                : 0,
             force3D: true,
             overwrite: 'auto',
-            onComplete: () => {
-              lista.forEach((el) => el.classList.remove('is-revealing'));
-              gsap.set(lista, { clearProps: 'transform,opacity,willChange' });
-            },
+            onComplete: finalizar,
+            onInterrupt: finalizar,
           });
         }
 
@@ -114,7 +124,7 @@ export function useScrollEffects(dependencia) {
 
           // Mede antes de aplicar o estado inicial para não considerar o
           // deslocamento do próprio reveal.
-          const limite = window.innerHeight * 0.96;
+          const limite = window.innerHeight * 0.92;
           const naTela = [];
           const abaixo = [];
 
@@ -134,15 +144,15 @@ export function useScrollEffects(dependencia) {
 
           gsap.set(paraEsconder, {
             opacity: 0,
-            y: 16,
-            willChange: 'transform, opacity',
+            y: 10,
           });
 
           if (naTela.length) animarReveal(naTela);
 
           if (abaixo.length) {
             ScrollTrigger.batch(abaixo, {
-              start: 'top 96%',
+              interval: 0.05,
+              start: 'top 92%',
               once: true,
               onEnter: (batch) => animarReveal(batch),
             });
@@ -169,7 +179,7 @@ export function useScrollEffects(dependencia) {
                     trigger: el,
                     start: 'top bottom',
                     end: 'bottom top',
-                    scrub: 0.25,
+                    scrub: 0.65,
                     invalidateOnRefresh: true,
                   },
                 }
@@ -196,11 +206,12 @@ export function useScrollEffects(dependencia) {
                 {
                   y: -forca,
                   ease: 'none',
+                  force3D: true,
                   scrollTrigger: {
                     trigger: el,
                     start: 'top bottom',
                     end: 'bottom top',
-                    scrub: 0.25,
+                    scrub: 0.65,
                     invalidateOnRefresh: true,
                   },
                 }
@@ -226,37 +237,38 @@ export function useScrollEffects(dependencia) {
           });
         }
 
-        function sincronizarNovosElementos() {
+        function sincronizarNovosElementos(deveAgendarRefresh = true) {
           const revelou = iniciarReveals();
           const criouParallaxVariavel = iniciarParallaxVariavel();
           const criouParallaxDireto = iniciarParallaxDireto();
 
           observarImagens();
 
-          if (revelou || criouParallaxVariavel || criouParallaxDireto) {
+          if (deveAgendarRefresh && (revelou || criouParallaxVariavel || criouParallaxDireto)) {
             agendarRefresh();
           }
         }
 
         ScrollTrigger.config({ ignoreMobileResize: true });
 
-        sincronizarNovosElementos();
+        sincronizarNovosElementos(false);
         ScrollTrigger.refresh();
 
         const atualizarComContexto = mediaContext.add(null, () => {
           if (!ativo) return;
-          sincronizarNovosElementos();
+          sincronizarNovosElementos(true);
         });
 
         observer = new MutationObserver((mutacoes) => {
-          const adicionouNos = mutacoes.some(
-            (mutacao) => mutacao.addedNodes && mutacao.addedNodes.length > 0
+          const adicionouElementos = mutacoes.some(
+            (mutacao) =>
+              mutacao.addedNodes &&
+              Array.from(mutacao.addedNodes).some((node) => node.nodeType === 1)
           );
 
-          if (!adicionouNos) return;
+          if (!adicionouElementos) return;
 
-          window.clearTimeout(mutationTimer);
-          mutationTimer = window.setTimeout(atualizarComContexto, 30);
+          atualizarComContexto();
         });
 
         observer.observe(raiz, { childList: true, subtree: true });
@@ -273,7 +285,6 @@ export function useScrollEffects(dependencia) {
         return () => {
           ativo = false;
           window.clearTimeout(refreshTimer);
-          window.clearTimeout(mutationTimer);
           observer?.disconnect();
           window.removeEventListener('load', aoCarregarJanela);
           raiz.querySelectorAll('.is-revealing').forEach((el) => el.classList.remove('is-revealing'));
