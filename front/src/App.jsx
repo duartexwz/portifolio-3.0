@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import NavBar from './components/layout/Navbar/Navbar.jsx';
 import SobreMim from './components/sections/SobreMim/SobreMim.jsx';
@@ -14,10 +15,16 @@ import FooterPage from './components/ui/Footer/Footer.jsx';
 import FeedbackPage from './pages/FeedBacks/FeedBacks.jsx';
 import { useScrollEffects } from './hooks/useScrollEffects.js';
 import ScrollToTop from './components/layout/ScrollToTop.jsx';
+import { trackPageView } from './services/analytics.js';
 
 function App() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   useScrollEffects(pathname);
+
+  useEffect(() => {
+    trackPageView(`${location.pathname}${location.search}${location.hash}`);
+  }, [location.pathname, location.search, location.hash]);
 
   return (
     <>

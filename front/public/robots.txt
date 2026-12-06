@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://mayckonduarte.vercel.app/sitemap.xml
