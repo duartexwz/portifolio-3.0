@@ -5,6 +5,7 @@ import ProjetoCard from '../../components/ui/ProjetoCard/ProjetoCard.jsx';
 import CardContato from '../../components/ui/CardContato/CardContato.jsx';
 import Breadcrumb from '../../components/ui/Breadcrumb/Breadcrumb.jsx';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import FooterPage from '../../components/ui/Footer/Footer.jsx';
 import './Projetos.css';
 
@@ -40,7 +41,7 @@ function Projetos() {
                         <div className="left">
                             <Breadcrumb
                                 items={[
-                                    { label: 'Ínicio', path: '/home' },
+                                    { label: 'Início', path: '/home' },
                                     { label: 'Projetos' }
                                 ]}
                             ></Breadcrumb>
@@ -126,9 +127,9 @@ function Projetos() {
                                     <div className="principal-footer">
                                         <span className="status-projeto"><p id="circle">●</p>
                                             {projetoPrincipal.status}</span>
-                                        <a href={`https://mayckondev.vercel.app/${projetoPrincipal.slug}`}>
-                                            Ver projeto →
-                                        </a>
+                                        <Link to={`/projetos/${projetoPrincipal.slug}`}>
+                                            Ver projeto <i className="fa-solid fa-arrow-right"></i>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>

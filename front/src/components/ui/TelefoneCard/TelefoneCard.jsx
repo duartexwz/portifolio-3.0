@@ -46,8 +46,6 @@ export function CardFitLife() {
         <rect x="20" y="184" width="90" height="14" rx="7" fill="#252830" />
         <circle cx="28" cy="191" r="3.5" fill="#9CA3AF" />
       </svg>
-
-      <p className="card-titulo">Projeto: FitLife App</p>
     </div>
   );
 }

@@ -23,7 +23,7 @@ function Destaques() {
                     <SectionHeader
                         subtitle='PROJETOS'
                         title='Projetos em Destaque'
-                        description='Uma sesão com meus trabalhos mais recentes. Clique para ver o estudo do caso completo.'
+                        description='Uma seção com meus trabalhos mais recentes. Clique para ver o estudo de caso completo.'
                     />
                     <div className="right">
                         <Link id="verTodos" to='/projetos'>

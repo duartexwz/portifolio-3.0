@@ -17,7 +17,7 @@ export default function ScrollToHash() {
             return () => clearTimeout(timer);
         }
 
-        window.scrollTo({ top: 100, left: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     }, [pathname, hash]);
 
     return null;

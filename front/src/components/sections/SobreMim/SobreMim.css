@@ -1,53 +1,129 @@
 /* ================= SOBREMIM ================= */
 
-.container-sobre, .aditional-informations, .convite {
-  width: 100%; position: relative;
+.container-sobre,
+.aditional-informations,
+.convite {
+  width: 100%;
+  position: relative;
 }
 
-.container-sobre { display: flex; overflow-wrap: break-word; gap: 10px; }
+.container-sobre {
+  display: flex;
+  align-items: center;
+  overflow-wrap: break-word;
+  gap: 28px;
+  padding: var(--padding-md) 0;
+}
 
-.content-sobre { width: 50%; min-width: 0; display: flex; flex-direction: column; padding: var(--padding-sm); gap: 5px; }
+.imagem-sobre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-.title-sobre p, .content { font-size: var(--text-md); }
+.content-sobre {
+  width: 55%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-.content { line-height: 1.5; }
+.title-sobre p,
+.content {
+  font-size: var(--text-md);
+}
+
+.content {
+  line-height: 1.5;
+}
 
 .aditional-informations {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px;
-  border-bottom: 1px solid var(--btn-secondary-border); padding: var(--padding-lg) 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  border-bottom: 1px solid var(--btn-secondary-border);
+  padding: var(--padding-md) 0;
 }
 
-.detalhes span { font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary); }
+.detalhes {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
-.detalhes p { font-size: var(--text-md); color: var(--text-primary); font-weight: 550; }
+.detalhes span {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
 
-.convite { height: 80px; display: flex; align-items: center; gap: 20px; padding: var(--padding-sm) 0; }
+.detalhes p {
+  font-size: var(--text-md);
+  color: var(--text-primary);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.convite {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: var(--padding-md) 0 0;
+}
 
 .convite button {
-  padding: var(--padding-sm) var(--padding-md); border-radius: var(--radius-pill);
-  display: flex; align-items: center; gap: 10px; font-size: var(--text-md); cursor: pointer;
-  font-weight: 600; font-family: var(--font-body);
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  font-weight: 600;
+  font-family: var(--font-heading);
 }
 
 @media (max-width: 1024px) {
-
   .container-sobre {
-      flex-direction: column;
-      align-items: stretch;
-    }
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
 
+  .content-sobre {
+    width: 100%;
+  }
 }
 
 @media (max-width: 768px) {
+  .container-sobre {
+    padding: 16px 0 24px;
+    gap: 20px;
+  }
+
+  .aditional-informations {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px 0;
+  }
+
+  .detalhes p {
+    font-size: 0.95rem;
+  }
 
   .convite {
-      flex-direction: column;
-      height: auto;
-      gap: 10px;
-    }
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-top: 16px;
+  }
 
   .convite button {
-      width: 100%;
-    }
-
+    width: 100%;
+  }
 }

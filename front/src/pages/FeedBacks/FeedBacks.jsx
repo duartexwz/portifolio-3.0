@@ -163,7 +163,7 @@ function FeedbackPage() {
                                 />
                             </div>
                             <div className="card-avaliacao">
-                                <Box>
+                                <Box className="numero-avaliacao">
                                     <h2>{media}</h2>
                                     <p>/ 5</p>
                                 </Box>

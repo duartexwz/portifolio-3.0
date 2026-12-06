@@ -41,7 +41,7 @@ function CardContato({ open, onClose }) {
             `Tenho interesse em um projeto de *${tipoProjeto}. \n*` +
             (descricao.trim() ? `\n\n*Resumo da ideia:* ${descricao.trim()}` : '');
 
-        const urlWhatsapp = `https://wa.me/${numeroTelefone}?=text=${encodeURIComponent(textoBase)}`;
+        const urlWhatsapp = `https://wa.me/${numeroTelefone}?text=${encodeURIComponent(textoBase)}`;
 
         window.open(urlWhatsapp, '_blank', 'noopener, noreferrer');
 
@@ -88,16 +88,18 @@ function CardContato({ open, onClose }) {
                         </div>
                         <div className="form-group">
                             <label>Tipo de projeto</label>
-                            {tiposProjetos.map((tipo) => (
-                                <button 
-                                    key={tipo}
-                                    type='button'
-                                    className={`chip-btn ${tipoProjeto === tipo ? 'active': ''}`}
-                                    onClick={() => setTipoProjeto(tipo)}
-                                >
-                                    {tipo}
-                                </button>
-                            ))}
+                            <div className="chips-group">
+                                {tiposProjetos.map((tipo) => (
+                                    <button 
+                                        key={tipo}
+                                        type='button'
+                                        className={`chip-btn ${tipoProjeto === tipo ? 'active': ''}`}
+                                        onClick={() => setTipoProjeto(tipo)}
+                                    >
+                                        {tipo}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                         <div className="form-group">
                             <label htmlFor="descricao">Resumo da ideia (opcional)</label>

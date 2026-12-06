@@ -23,7 +23,7 @@ function FooterPage() {
         <Section id="footerPage">
             <div className="container-footer">
                 <div className="card-info-footer">
-                    <Link to='/#home' className='name-nav-footer' style={{ textDecoration: 'none' }}>
+                    <Link to='/home#home' className='name-nav-footer' style={{ textDecoration: 'none' }}>
                         <div className="card-name-footer">
                             <h4>MD</h4>
                         </div>
@@ -50,7 +50,7 @@ function FooterPage() {
                                 <Link to='/home#sobre' className={getLinkClasses('#sobre')}>Sobre</Link>
                             </li>
                             <li className="section-footer">
-                                <Link to='/home#projetosDestaques' className={getLinkClasses('#projetosDestaques')}>Detaques</Link>
+                                <Link to='/home#projetosDestaques' className={getLinkClasses('#projetosDestaques')}>Destaques</Link>
                             </li>
                             <li className="section-footer">
                                 <Link to='/home#feedback' className={getLinkClasses('#feedback')}>FeedBack</Link>
