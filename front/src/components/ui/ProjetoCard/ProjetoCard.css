@@ -1,0 +1,60 @@
+/* ================= PROJETOCARD ================= */
+
+.card-image, .title-card, .tech-projects, .link-detalhe {
+  width: 100%; position: relative;
+}
+
+.card-image {
+  display: flex; align-items: center; justify-content: center;
+}
+
+.destaque {
+  border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-md);
+}
+
+.destaque {
+  background-color: var(--bg-card);
+}
+
+.link-detalhe a {
+  transition: var(--ease);
+}
+
+.destaque {
+  width: 100%; max-width: 250px; height: 380px; padding: var(--padding-sm);
+  display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer;
+}
+
+.card-image { height: 150px; overflow: hidden; border-radius: var(--radius-md); }
+
+.title-card { line-height: 1.5; }
+
+.title-card h3 { font-size: var(--text-md); color: var(--text-primary); }
+
+.title-card p { font-size: var(--text-xs); }
+
+.tech-projects {
+  height: 90px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  padding: var(--padding-sm) 0; border-bottom: 1px solid var(--btn-secondary-border); gap: 5px;
+}
+
+.link-detalhe { height: 30px; padding: var(--padding-xs) 0; display: flex; align-items: flex-end; }
+
+.link-detalhe a {
+  text-decoration: none; color: var(--text-accent); display: flex; align-items: center;
+  gap: 10px; font-size: var(--text-sm); font-weight: 550;
+}
+
+@media (max-width: 768px) {
+
+  .destaque {
+      max-width: 100%;
+      height: auto;
+    }
+
+  .tech-projects {
+      height: auto;
+      justify-content: flex-start;
+    }
+
+}

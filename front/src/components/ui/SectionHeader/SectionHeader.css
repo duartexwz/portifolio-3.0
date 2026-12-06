@@ -1,0 +1,44 @@
+/* ================= SECTIONHEADER ================= */
+
+.section-header {
+  width: 100%; position: relative;
+}
+
+.section-header { display: flex; flex-direction: column; gap: 20px; line-height: 1.5; }
+
+.section-header h1 { font-size: var(--text-title-md); color: var(--text-primary); }
+
+@media (max-width: 1024px) {
+
+  .section-header h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+  .section-header {
+      gap: 10px;
+    }
+
+  .section-header h1 {
+      font-size: 1.8rem;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+  .section-header {
+      align-items: center;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+  .section-header h1 {
+      font-size: 1.55rem;
+    }
+
+}

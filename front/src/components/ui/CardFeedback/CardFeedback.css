@@ -1,0 +1,45 @@
+/* ================= CARDFEEDBACK ================= */
+
+.card-feedback, .profile-client {
+  width: 100%; position: relative;
+}
+
+.circle-profile {
+  display: flex; align-items: center; justify-content: center;
+}
+
+.card-feedback {
+  border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-md);
+}
+
+.card-feedback {
+  background-color: var(--bg-card);
+}
+
+.card-feedback {
+  transition: var(--ease);
+}
+
+.card-feedback { padding: var(--padding-md); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+
+.card-feedback:hover { border-color: var(--btn-secondary-hover-border); box-shadow: var(--shadow-md); }
+
+.avaliacao { display: flex; align-items: center; gap: 4px; color: var(--text-accent); font-size: var(--text-sm); justify-content: space-between; }
+
+.comentario p { line-height: 1.6; }
+
+.profile-client { display: flex; align-items: center; gap: 12px; padding-top: 15px; border-top: 1px solid var(--btn-secondary-border); }
+
+.profile-client .left { width: auto; }
+
+.circle-profile {
+  width: 45px; height: 45px; border-radius: 50%; background-color: var(--bg-soft);
+  border: 1px solid var(--btn-secondary-border); color: var(--text-accent);
+  font-family: var(--font-heading); font-size: var(--text-sm); font-weight: 700; flex-shrink: 0;
+}
+
+.profile-client .right { width: auto; padding: 0; flex-direction: column; align-items: flex-start; gap: 2px; }
+
+.profile-client .right h4 { font-size: var(--text-sm); font-weight: 600; color: var(--text-primary); }
+
+.profile-client .right p { font-size: var(--text-xs); }

@@ -1,0 +1,129 @@
+/* ================= NAVBAR ================= */
+
+.nav-bar {
+  width: 100%; position: relative;
+}
+
+.navegation {
+  display: flex; align-items: center; justify-content: center;
+}
+
+.btn-curriculo {
+  transition: var(--ease);
+}
+
+.btn-curriculo {
+  background-color: var(--btn-primary-bg); color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border); text-decoration: none;
+}
+
+#nav {
+  border-bottom: 1px solid var(--btn-secondary-border);
+  position: sticky; top: 0; z-index: 9999; background-color: var(--bg-page);
+}
+
+.nav-bar { height: 70px; display: flex; gap: 20px; justify-content: space-between; padding: var(--padding-xs); }
+
+.name-nav, .navegation, .button-cv { height: 95%; }
+
+.name-nav, .button-cv { display: flex; align-items: center; }
+
+.name-nav { width: 30%; gap: 10px; color: var(--text-primary); }
+
+.navegation { width: 40%; }
+
+.button-cv { width: 15%; justify-content: flex-end; }
+
+.navegation ul { display: flex; gap: 30px; font-size: var(--text-sm); }
+
+.section-link {
+  display: inline-block; text-decoration: none; color: var(--text-primary);
+  font-weight: 500; transition: color 0.3s ease; padding-bottom: 6px;
+}
+
+.section-link.active { border-bottom: 2px solid var(--bg-accent); }
+
+.btn-curriculo { padding: var(--padding-sm) var(--padding-lg); font-size: var(--text-xs); border-radius: var(--radius-pill); cursor: pointer; }
+
+@media (max-width: 1280px) {
+
+  .nav-bar {
+      padding-inline: 24px;
+    }
+
+  .navegation ul {
+      gap: 18px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+  #nav {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+  .nav-bar {
+      height: auto;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+    }
+
+  .name-nav {
+      order: 1;
+    }
+
+  .button-cv {
+      order: 2;
+    }
+
+  .navegation {
+      width: 100%;
+      order: 3;
+      border-top: 1px solid var(--color-border);
+      padding-top: 8px;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    }
+
+  .navegation::-webkit-scrollbar {
+      display: none;
+    }
+
+  .navegation ul {
+      gap: 6px;
+      white-space: nowrap;
+      padding-right: 24px;
+    }
+
+  .section-link {
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-xs);
+      scroll-snap-align: start;
+    }
+
+  .section-link.active {
+      border-bottom: none;
+      background-color: var(--bg-soft);
+      color: var(--text-accent);
+      font-weight: 600;
+    }
+
+  .btn-curriculo {
+      min-height: 40px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+}

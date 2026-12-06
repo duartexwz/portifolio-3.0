@@ -1,0 +1,89 @@
+/* ================= TECNOLOGIAS ================= */
+
+.container-tecnologias, .tech-card, .name-tech, .load-experience, .barra {
+  width: 100%; position: relative;
+}
+
+.name-sigla span {
+  display: flex; align-items: center; justify-content: center;
+}
+
+.tecnologia-card {
+  border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-md);
+}
+
+.tecnologia-card {
+  background-color: var(--bg-card);
+}
+
+.tecnologia-card {
+  transition: var(--ease);
+}
+
+.container-tecnologias { display: flex; flex-direction: column; gap: 20px; padding: var(--padding-sm); }
+
+.tech-card { display: flex; flex-wrap: wrap; gap: 20px; padding: var(--padding-sm); }
+
+.tecnologia-card {
+  min-width: 250px; padding: var(--padding-md); display: flex;
+  flex-direction: column; align-items: center; gap: 25px; cursor: pointer;
+}
+
+.tecnologia-card:hover { border-color: var(--btn-secondary-hover-border); box-shadow: var(--shadow-md); }
+
+.tecnologia-card:hover #initialTech { background-color: var(--bg-accent); }
+
+.name-tech { display: flex; align-items: center; gap: 10px; }
+
+.name-sigla span {
+  width: 50px; height: 50px; background-color: var(--bg-dark); border-radius: var(--radius-md);
+  color: var(--btn-primary-text); font-family: var(--font-heading); font-weight: 550;
+}
+
+.name-tech h4 { font-size: var(--text-lg); display: inline-block; color: var(--text-primary); }
+
+.load-experience { height: 8px; display: flex; align-items: center; gap: 5px; }
+
+.barra { height: 100%; background-color: var(--color-muted); border-radius: var(--radius-pill); overflow: hidden; }
+
+.load-fill { height: 100%; background-color: var(--bg-accent); transition: var(--ease); }
+
+@media (max-width: 1024px) {
+
+  .tech-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+  .tecnologia-card {
+      min-width: 0;
+      width: 100%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+  .tecnologia-card {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 14px 16px;
+      gap: 12px;
+    }
+
+  .name-sigla span {
+      width: 42px;
+      height: 42px;
+      font-size: var(--text-sm);
+    }
+
+  .name-tech h4 {
+      font-size: var(--text-md);
+    }
+
+  .load-experience {
+      max-width: 105px;
+    }
+
+}

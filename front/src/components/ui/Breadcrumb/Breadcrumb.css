@@ -1,0 +1,13 @@
+/* ================= BREADCRUMB ================= */
+
+.navigation-page { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: var(--text-sm); margin-bottom: 16px; }
+
+.breadcrumb-item { display: inline-flex; align-items: center; gap: 8px; }
+
+.breadcrumb-link { color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+
+.breadcrumb-link:hover { color: var(--text-primary); text-decoration: underline; }
+
+.breadcrumb-separator { color: var(--text-secondary); user-select: none; }
+
+.breadcrumb-current { color: var(--text-secondary); font-weight: 600; }

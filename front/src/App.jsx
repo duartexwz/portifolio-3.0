@@ -1,21 +1,23 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import NavBar from './components/layout/Navbar.jsx';
-import SobreMim from './components/sections/SobreMim.jsx';
-import Services from './components/sections/Services.jsx';
-import Tecnologias from './components/sections/Tecnologias.jsx';
-import Destaques from './components/sections/Destaques.jsx';
-import Hero from './pages/Hero.jsx';
-import Projetos from './pages/Projetos.jsx';
-import FeedBack from './components/sections/Feedback.jsx';
-import ProjetosDetalhes from './pages/ProjetosDetalhes.jsx';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import NavBar from './components/layout/Navbar/Navbar.jsx';
+import SobreMim from './components/sections/SobreMim/SobreMim.jsx';
+import Services from './components/sections/Services/Services.jsx';
+import Tecnologias from './components/sections/Tecnologias/Tecnologias.jsx';
+import Destaques from './components/sections/Destaques/Destaques.jsx';
+import Hero from './pages/Hero/Hero.jsx';
+import Projetos from './pages/Projetos/Projetos.jsx';
+import FeedBack from './components/sections/Feedback/Feedback.jsx';
+import ProjetosDetalhes from './pages/ProjetosDetalhes/ProjetosDetalhes.jsx';
 import '@fortawesome/fontawesome-free/css/all.min.css';
-import './App.css';
 import ScrollToHash from './components/layout/ScrollToHash.jsx';
-import FooterPage from './components/ui/Footer.jsx';
-import FeedbackPage from './pages/FeedBacks.jsx'
-
+import FooterPage from './components/ui/Footer/Footer.jsx';
+import FeedbackPage from './pages/FeedBacks/FeedBacks.jsx';
+import { useScrollEffects } from './hooks/useScrollEffects.js';
 
 function App() {
+  const { pathname } = useLocation();
+  useScrollEffects(pathname);
+
   return (
     <>
       <ScrollToHash />
@@ -24,17 +26,19 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/home" replace />} />
 
-          <Route path="/home" element={
-            <>
-              <Hero />
-              <Services />
-              <Tecnologias />
-              <SobreMim />
-              <Destaques />
-              <FeedBack />
-              <FooterPage />
-            </>
-          }
+          <Route
+            path="/home"
+            element={
+              <>
+                <Hero />
+                <Services />
+                <Tecnologias />
+                <SobreMim />
+                <Destaques />
+                <FeedBack />
+                <FooterPage />
+              </>
+            }
           />
           <Route path="/sobre" element={<SobreMim />} />
           <Route path="/tecnologias" element={<Tecnologias />} />
@@ -43,7 +47,7 @@ function App() {
           <Route path="/contato" element={<FeedBack />} />
           <Route path="/servicos" element={<Services />} />
           <Route path="/projetos/:slug" element={<ProjetosDetalhes />} />
-          <Route path='/feedbacks' element={<FeedbackPage />} />
+          <Route path="/feedbacks" element={<FeedbackPage />} />
         </Routes>
       </main>
     </>

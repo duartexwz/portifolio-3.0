@@ -1,0 +1,77 @@
+/* ================= PROJETOS ================= */
+
+.container-projeto-principal, .content-projetos {
+  width: 100%; position: relative;
+}
+
+.projeto-principal {
+  background-color: var(--bg-card);
+}
+
+.graphics {
+  display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--btn-secondary-border);
+  border-radius: var(--radius-md); overflow: hidden; max-width: 440px;
+}
+
+.graphic { background-color: var(--bg-section); padding: 20px 40px; display: flex; flex-direction: column; gap: 6px; }
+
+.graphic p { font-size: var(--text-xs); }
+
+.graphic h5 { font-size: var(--text-md); color: var(--text-primary); font-weight: 600; }
+
+#graphic1, #graphic3 { border-right: 1px solid var(--btn-secondary-border); }
+
+#graphic1, #graphic2 { border-bottom: 1px solid var(--btn-secondary-border); }
+
+.container-projeto-principal { display: flex; flex-direction: column; gap: 20px; }
+
+.projeto-principal {
+  display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); overflow: hidden; margin-bottom: 2rem;
+}
+
+.principal-imagem { position: relative; }
+
+.principal-info { padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+
+.principal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+
+.status-projeto { display: flex; align-items: center; gap: 5px; font-size: var(--text-sm); color: var(--text-secondary); font-weight: 600; }
+
+.status-projeto #circle { font-size: 1.25rem; color: var(--text-accent); }
+
+.principal-footer a { text-decoration: none; color: var(--text-accent); font-weight: 600; display: flex; align-items: center; gap: 10px; }
+
+.content-projetos { display: flex; flex-wrap: wrap; gap: 24px; }
+
+#footer-projetos { width: 100%; height: 50px; display: flex; align-items: center; border-top: 1px solid var(--btn-secondary-border); gap: 10px; }
+
+@media (max-width: 1024px) {
+
+  .projeto-principal {
+      grid-template-columns: 1fr;
+    }
+
+  .principal-imagem {
+      max-height: 340px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+  .graphics {
+      grid-template-columns: 1fr;
+    }
+
+  .principal-info {
+      padding: 18px;
+    }
+
+  .principal-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+}

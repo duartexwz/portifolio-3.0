@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import supabase from '../services/supabase.js';
 
+const CACHE_KEY = 'app_feedbacks_cache';
+
 async function buscarDadosFeedbacks() {
     const { data, error } = await supabase
         .from('feedbacks')
@@ -17,16 +19,35 @@ async function buscarDadosFeedbacks() {
 }
 
 export function useFeedbacks() {
-    const [feedbacks, setFeedbacks] = useState([]);
-    const [loading, setLoading] = useState(true);
+    // 1. Inicializa o estado lendo direto do localStorage (evita loading na reentrada)
+    const [feedbacks, setFeedbacks] = useState(() => {
+        try {
+            const salvo = localStorage.getItem(CACHE_KEY);
+            return salvo ? JSON.parse(salvo) : [];
+        } catch {
+            return [];
+        }
+    });
+
+    // Só mostra loading se não houver nada salvo no cache ainda
+    const [loading, setLoading] = useState(() => feedbacks.length === 0);
+
+    const salvarEAtualizar = useCallback((dadosFormatados) => {
+        setFeedbacks(dadosFormatados);
+        try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(dadosFormatados));
+        } catch (e) {
+            console.warn('Limite do localStorage atingido:', e);
+        }
+    }, []);
 
     const recarregar = useCallback(async () => {
         const formatados = await buscarDadosFeedbacks();
         if (formatados) {
-            setFeedbacks(formatados);
+            salvarEAtualizar(formatados);
         }
         setLoading(false);
-    }, []);
+    }, [salvarEAtualizar]);
 
     useEffect(() => {
         let ativo = true;
@@ -36,15 +57,16 @@ export function useFeedbacks() {
             if (!ativo) return;
 
             if (formatados) {
-                setFeedbacks(formatados);
+                salvarEAtualizar(formatados);
             }
             setLoading(false);
         }
 
         carregarInicial();
 
+        const channelName = `feedbacks-realtime-${crypto.randomUUID()}`;
         const channel = supabase
-            .channel('feedbacks-realtime')
+            .channel(channelName)
             .on(
                 'postgres_changes',
                 { event: '*', schema: 'public', table: 'feedbacks' },
@@ -58,7 +80,7 @@ export function useFeedbacks() {
             ativo = false;
             supabase.removeChannel(channel);
         };
-    }, [recarregar]);
+    }, [recarregar, salvarEAtualizar]);
 
     return { feedbacks, loading, recarregar };
 }

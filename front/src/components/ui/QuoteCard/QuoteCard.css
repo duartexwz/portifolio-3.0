@@ -1,0 +1,37 @@
+/* ================= QUOTECARD ================= */
+
+.quote-card-container {
+  width: 100%; position: relative;
+}
+
+.quote-card-container {
+  display: flex; gap: 15px; background-color: var(--color-dark); color: var(--color-border);
+  padding: var(--padding-md); border-radius: 12px; font-family: var(--font-body); font-style: italic;
+}
+
+.quote-icon { margin-bottom: 1.5rem; display: block; }
+
+.quote-author { display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--text-title-xs); font-weight: normal; }
+
+.quote-author span { font-size: 0.875rem; color: #a1a1aa; }
+
+@media (max-width: 768px) {
+
+  .quote-card-container {
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+    }
+
+  .quote-icon {
+      margin-bottom: 0.25rem;
+      width: 30px;
+      height: 26px;
+    }
+
+  .quote-author {
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+}

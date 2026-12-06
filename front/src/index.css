@@ -1,3 +1,6 @@
+/* ==========================================================================
+   TOKENS GLOBAIS
+   ========================================================================== */
 :root {
   /* ===== CORES ===== */
   --color-primary:       #E11D26;
@@ -92,54 +95,95 @@
   --text-title-lg: 4rem;
 }
 
+/* ==========================================================================
+   RESET E BASE
+   ========================================================================== */
 * { padding: 0; margin: 0; box-sizing: border-box; }
-body { background-color: var(--bg-page); width: 100%; height: 100vh; overflow-y: auto; }
+body { background-color: var(--bg-page); width: 100%; min-height: 100vh; }
 body, p { font-family: var(--font-body); }
 p { font-size: var(--text-sm); color: var(--text-secondary); }
 h1, h2, h3, h4, h5 { font-family: var(--font-heading); }
-section { width: 100%; height: auto}
+section { width: 100%; height: auto; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .container-section { max-width: var(--container); width: 100%; margin: 0 auto; }
-#page { overflow-y: auto; gap: 30px; display: flex; flex-direction: column; }
+#page { gap: 30px; display: flex; flex-direction: column; }
 #home #services, #tecnologias, #projetos, #feedbacks, #contato { top: 20%; }
 
+/* ==========================================================================
+   UTILITÁRIOS E ESTRUTURA BASE
+   ========================================================================== */
 .nav-bar, .section-header, .information-button, .container-servicos, .title-servicos,
 .services-group, .top, .center, .bottom, .container-tecnologias, .title-tecnologias,
 .filtros-tecnologias, .filter-projetos, .tech-card, .name-tech, .load-experience, .barra,
 .container-sobre, .title-sobre, .aditional-informations, .convite, .container-projetos,
 .title-projetos, .container-destaques, .card-image, .title-card, .tech-projects,
 .link-detalhe, .container-feedback, .title-feedback, .content-feedback, .card-feedback,
-.profile-client, .feedback-metrics, .cta-conversar { width: 100%; position: relative; }
+.profile-client, .feedback-metrics, .cta-conversar, .container-projeto-principal,
+.content-projetos, .sugestoes-grid, .feedback-contain, .container-avaliacao,
+.numero-avaliacao, .estrelas, .content-feedback-page, .quote-card-container,
+.grid-feedbacks, .deixar-feedback, .grid-avaliacao-comentario, .container-footer {
+  width: 100%; position: relative;
+}
 
 .navegation, .image-home, .image-contain, .image-sobre, .card-name, .card-icon,
-.name-sigla span, .circle-profile, .card-image, .check-icon {
+.name-sigla span, .circle-profile, .card-image, .check-icon, .card-name-footer,
+.links-span, .inicial, .search-input-wrapper .clear-btn {
   display: flex; align-items: center; justify-content: center;
 }
 
 .service-card, .tecnologia-card, .destaque, .card-feedback, .feedback-form-card,
-.feedback-metrics, .sidebar-card, .pagination-link {
+.feedback-metrics, .sidebar-card, .pagination-link, .card-avaliacao, .resumo-confianca,
+.adicionar-feedback, .modal-container {
   border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-md);
 }
-.tecnologia-card, .destaque, .card-feedback, .feedback-form-card, .feedback-metrics, .sidebar-card {
+
+.tecnologia-card, .destaque, .card-feedback, .feedback-form-card, .feedback-metrics,
+.sidebar-card, .projeto-principal, .adicionar-feedback, .modal-container {
   background-color: var(--bg-card);
 }
 
 .section-item, .btn-curriculo, .projetos, .contato, .bottom a, .filtro, .tecnologia-card,
 #btnTrabalhar, #cvSobre, #verTodos, .link-detalhe a, .btn-feedbacks a, .card-feedback,
-.btn-cta-contato, .btn-primario, .btn-secundario, .links-button a, .pagination-link {
+.btn-cta-contato, .btn-primario, .btn-secundario, .links-button a, .pagination-link,
+.filtro-feedback, .marca-tag, .btn-enviar, .btn-enviar-feedback, .chip-btn, .btn-whatsapp {
   transition: var(--ease);
 }
 
 .section-link:hover, .btn-primario:hover, .btn-secundario:hover,
-.links-button a:hover, .pagination-link:hover { transform: var(--lift); }
+.links-button a:hover, .pagination-link:hover, .links-span:hover { transform: var(--lift); }
 
+/* Elementos compartilhados entre Navbar e Footer */
+.card-name, .card-name-footer {
+  width: 45px; height: 45px; border-radius: var(--radius-md);
+  color: var(--btn-primary-text); background-color: var(--bg-accent); font-size: var(--text-md);
+}
+.name h3, .name-footer h3 { font-size: var(--text-xl); }
+.name p, .name-footer p { font-size: var(--text-xs); }
+.navegation ul { display: flex; gap: 30px; font-size: var(--text-sm); }
+.navegation li { list-style: none; cursor: pointer; }
+.section-link {
+  display: inline-block; text-decoration: none; color: var(--text-primary);
+  font-weight: 500; transition: color 0.3s ease; padding-bottom: 6px;
+}
+.section-link:hover, .active { color: var(--text-accent); }
+.section-link.active { border-bottom: 2px solid var(--bg-accent); }
+
+.fixed { width: 50px; }
+.content { line-height: 1.5; }
+
+/* ==========================================================================
+   TIPOGRAFIA COMPARTILHADA
+   ========================================================================== */
 #subtitle, .subtitle, .cta-subtitle {
   color: var(--text-accent); font-size: var(--text-xs); font-weight: 600;
 }
 
 .title-servicos h2, .title-tecnologias h2, .title-sobre h2,
-.left h2, .title-feedback .section-header h2 {
+.left h2, .title-feedback .section-header h2, .not-found-header h1,
+.cta-left h2, .numero-avaliacao h2 {
   font-size: var(--text-title-sm); color: var(--text-primary);
 }
+
 .title-servicos h2, .title-tecnologias h2 { width: 30ch; }
 .title-servicos { padding: var(--padding-sm) 0; line-height: 1.5; }
 .title-tecnologias, .title-sobre, .title-projetos, .title-feedback, .container-feedback {
@@ -148,12 +192,178 @@ section { width: 100%; height: auto}
 .title-tecnologias { line-height: 1.5; }
 .title-sobre { line-height: 1.6; }
 
-#home, #tecnologias, #projetosDestaques,#feedbackSectionTop, .feedback-hero, .feedback-form-section {
+/* ==========================================================================
+   FUNDOS DE SEÇÃO
+   ========================================================================== */
+#home, #tecnologias, #projetosDestaques, #feedbackSectionTop, .feedback-hero,
+.feedback-form-section, #deixarFeedback, .feedback-introducao {
   background-color: var(--bg-section);
 }
 #servicos, #depoimentos, #feedback, #sectionContentFeedback { background-color: var(--bg-page); }
 #depoimentos, #feedback { padding: var(--padding-md) 0; }
 
+/* ==========================================================================
+   BOTÕES GLOBAIS
+   ========================================================================== */
+.btn-primario, .links-button a.producao, .projetos, #btnTrabalhar,
+.btn-curriculo, .btn-enviar, .btn-enviar-feedback, .btn-whatsapp {
+  background-color: var(--btn-primary-bg); color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border); text-decoration: none;
+}
+.projetos a, .btn-curriculo a { text-decoration: none; color: var(--btn-primary-text); }
+
+.btn-primario:hover, .links-button a.producao:hover, .projetos:hover,
+#btnTrabalhar:hover, .btn-enviar:hover, .btn-enviar-feedback:hover, .btn-whatsapp:hover {
+  background-color: var(--btn-primary-hover-bg); border-color: var(--btn-primary-hover-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secundario, .links-button a:is(.github, .figma), .contato, #cvSobre,
+.search-button, .btn-cta-contato, .marca-tag {
+  background-color: var(--btn-secondary-bg); color: var(--btn-secondary-text);
+  border: 1px solid var(--btn-secondary-border);
+}
+#cvSobre a { text-decoration: none; color: var(--btn-secondary-text); }
+
+.btn-secundario:hover, .links-button a:is(.github, .figma):hover, .contato:hover,
+#cvSobre:hover, .search-button:hover, .btn-curriculo:hover, .btn-cta-contato:hover,
+.marca-tag:hover {
+  background-color: var(--btn-secondary-hover-bg); color: var(--btn-secondary-hover-text);
+  border-color: var(--btn-secondary-hover-border);
+}
+#cvSobre:hover a, .btn-curriculo:hover a { color: var(--btn-secondary-hover-text); }
+
+.btn-primario, .btn-secundario {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius-pill);
+  font-family: var(--font-heading); font-size: var(--text-sm); font-weight: 600; text-decoration: none; cursor: pointer;
+}
+
+/* ==========================================================================
+   FILTROS, BUSCA E BADGES COMPARTILHADOS
+   ========================================================================== */
+.container-projetos {
+  max-width: var(--container); margin: 0 auto; padding: var(--padding-md) 0;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.title-projetos { display: flex; justify-content: space-between; align-items: center; }
+.left { width: 40%; display: flex; flex-direction: column; gap: 10px; }
+.left p { font-size: var(--text-md); }
+.right { width: 40%; padding: var(--padding-md) 0; display: flex; justify-content: flex-end; }
+
+#verTodos, .btn-feedbacks a, .ver-todos-link, .link-figma-full {
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--text-md); color: var(--text-accent); font-weight: 600;
+}
+#verTodos { font-size: var(--text-lg); }
+#verTodos:hover, .btn-feedbacks a:hover, .link-detalhe a:hover,
+.ver-todos-link:hover, .link-figma-full:hover { color: var(--text-accent-hover); }
+
+.filtros-tecnologias, .filter-projetos { display: flex; gap: 20px; padding: var(--padding-xs) 0; }
+.filtro, .filtro-feedback {
+  border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-pill);
+  background-color: var(--bg-card); color: var(--text-primary); font-weight: 500;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.filtro { padding: var(--padding-sm) var(--padding-lg); font-size: var(--text-sm); }
+.filtro-feedback { padding: var(--padding-sm) var(--padding-md); font-size: var(--text-xs); }
+.filtro p, .filtro-feedback p { color: var(--text-primary); font-weight: 500; }
+.filtro:hover, .filtro-feedback:hover {
+  background-color: var(--btn-secondary-hover-bg); color: var(--btn-secondary-hover-text);
+  border-color: var(--btn-secondary-hover-border);
+}
+.active-filter, .active-filter:hover, .active-filter-feed, .active-filter-feed:hover {
+  background-color: var(--bg-accent); color: var(--btn-primary-text); border-color: transparent;
+}
+.active-filter p, .active-filter:hover p, .active-filter-feed p, .active-filter-feed:hover p { color: var(--btn-primary-text); }
+.active-filter:hover, .active-filter-feed:hover { background-color: var(--btn-primary-hover-bg); }
+#quantidadeCategoria { color: var(--text-secondary); }
+
+.badge-categoria, .categoria-feedback {
+  background-color: var(--bg-soft); color: var(--text-accent);
+  padding: 4px 12px; border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 600;
+}
+.badge-categoria { position: absolute; top: 6px; left: 10px; }
+
+.project-tech {
+  border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-pill);
+  padding: 2px var(--padding-sm); font-size: var(--text-xs);
+  color: var(--text-secondary); background-color: var(--bg-section);
+}
+
+.search {
+  width: 100%; padding: var(--padding-md) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--btn-secondary-border);
+}
+.search-bar { width: 40%; display: flex; align-items: center; gap: 10px; }
+.span-categorias, .span-categoria-feedbacks {
+  color: var(--text-secondary); font-weight: 600; display: flex; align-items: center; gap: 10px;
+}
+.span-categorias { font-size: var(--text-sm); }
+.span-categoria-feedbacks { font-size: var(--text-xs); }
+.span-categorias span, .span-categoria-feedbacks span { font-size: var(--text-xs); color: var(--text-accent); }
+.search-input {
+  width: 100%; max-width: 400px; padding: var(--padding-sm); border-radius: var(--radius-pill);
+  border: 1px solid var(--btn-secondary-border); background-color: var(--bg-input);
+  color: var(--text-primary); font-size: var(--text-sm); outline: none;
+}
+.search-button {
+  padding: var(--padding-sm) var(--padding-md); border-radius: var(--radius-pill);
+  font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+
+/* ==========================================================================
+   IMAGENS COMPARTILHADAS (HERO / SOBRE / CARDS)
+   ========================================================================== */
+.image-contain, .image-sobre { position: relative; width: 500px; height: 500px; }
+.image-contain::before, .image-sobre::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 1; }
+.image-contain::before { background-color: var(--color-border); }
+.image-contain::after, .image-sobre::after {
+  content: ""; position: absolute; top: 14%; left: 12%; width: 310px; height: 310px;
+  background-color: var(--bg-accent); border-radius: 65px 100px 65px 80px;
+  transform: rotate(-12deg) translateY(var(--parallax-y, 0px)); z-index: 2;
+}
+.imagem {
+  position: relative; width: 320px; height: 320px; border-radius: 50%;
+  overflow: hidden; z-index: 3; box-shadow: var(--shadow-md);
+}
+.imagem img, .card-image img, .principal-imagem img { width: 100%; height: 100%; object-fit: cover; }
+.imagem img { object-position: center top; }
+
+/* ==========================================================================
+   SCROLL REVEAL E PARALLAX (COMPATÍVEL COM FIREFOX)
+   ========================================================================== */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px) scale(0.98);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Camada de trás (forma vermelha): move na direção oposta ao scroll.
+   A variável é animada pelo GSAP/ScrollTrigger; sem transition no transform
+   para o scrub acompanhar o scroll sem atraso. */
+.image-contain::after,
+.image-sobre::after {
+  will-change: transform;
+}
+
+/* Camada da frente (foto): move suavemente no sentido contrário para dar profundidade */
+.imagem {
+  transform: translateY(calc(var(--parallax-y, 0px) * -0.45));
+  will-change: transform;
+}
+
+/* Card flutuante na página de feedbacks */
+.card-desenho {
+  transform: translateY(calc(var(--parallax-y, 0px) * 0.75));
+  will-change: transform;
+}
+
+/* Hover global legado (mantém o "lift" de todos os elementos interativos) */
 .section-link:hover,
 .btn-curriculo:hover,
 .projetos:hover,
@@ -178,7 +388,498 @@ section { width: 100%; height: auto}
 .links-button a:hover,
 .pagination-link:hover,
 .marca-tag:hover:hover,
-.estrela-btn:hover {
+.estrela-btn:hover,
+.btn-enviar:hover{
   transform: var(--lift);
   transition: var(--transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .image-contain::after,
+  .image-sobre::after,
+  .imagem,
+  .card-desenho {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   REGRAS GLOBAIS E COMPARTILHADAS EXTRAÍDAS DE App.css
+   ========================================================================== */
+
+.title-servicos, .top, .title-tecnologias, .filtros-tecnologias, .filter-projetos, .title-sobre, .container-projetos, .title-projetos {
+  width: 100%; position: relative;
+}
+
+.image-contain, .image-sobre, .card-name, .card-name-footer {
+  display: flex; align-items: center; justify-content: center;
+}
+
+.section-item, .filtro, #btnTrabalhar, #cvSobre, #verTodos, .btn-feedbacks a, .btn-primario, .btn-secundario, .filtro-feedback {
+  transition: var(--ease);
+}
+
+.section-link:hover, .btn-primario:hover, .btn-secundario:hover, .links-button a:hover { transform: var(--lift); }
+
+#subtitle, .subtitle {
+  color: var(--text-accent); font-size: var(--text-xs); font-weight: 600;
+}
+
+.title-servicos h2, .title-tecnologias h2, .title-sobre h2, .left h2, .title-feedback .section-header h2, .numero-avaliacao h2 {
+  font-size: var(--text-title-sm); color: var(--text-primary);
+}
+
+.title-servicos h2, .title-tecnologias h2 { width: 30ch; }
+
+.title-servicos { padding: var(--padding-sm) 0; line-height: 1.5; }
+
+.title-tecnologias, .title-sobre, .title-projetos {
+  padding: var(--padding-md) 0;
+}
+
+.title-tecnologias { line-height: 1.5; }
+
+.title-sobre { line-height: 1.6; }
+
+#home, #tecnologias, #projetosDestaques, .feedback-hero, .feedback-form-section, #deixarFeedback, .feedback-introducao { background-color: var(--bg-section); }
+
+#servicos, #depoimentos, #feedback { background-color: var(--bg-page); }
+
+#depoimentos, #feedback { padding: var(--padding-md) 0; }
+
+.btn-primario, .links-button a.producao, #btnTrabalhar {
+  background-color: var(--btn-primary-bg); color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border); text-decoration: none;
+}
+
+.projetos a, .btn-curriculo a { text-decoration: none; color: var(--btn-primary-text); }
+
+.btn-primario:hover, .links-button a.producao:hover, .projetos:hover, #btnTrabalhar:hover, .btn-enviar:hover, .btn-enviar-feedback:hover, .btn-whatsapp:hover {
+  background-color: var(--btn-primary-hover-bg); border-color: var(--btn-primary-hover-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secundario, .links-button a:is(.github, .figma), #cvSobre, .search-button {
+  background-color: var(--btn-secondary-bg); color: var(--btn-secondary-text);
+  border: 1px solid var(--btn-secondary-border);
+}
+
+#cvSobre a { text-decoration: none; color: var(--btn-secondary-text); }
+
+.btn-secundario:hover, .links-button a:is(.github, .figma):hover, .contato:hover, #cvSobre:hover, .search-button:hover, .btn-curriculo:hover, .btn-cta-contato:hover, .marca-tag:hover {
+  background-color: var(--btn-secondary-hover-bg); color: var(--btn-secondary-hover-text);
+  border-color: var(--btn-secondary-hover-border);
+}
+
+#cvSobre:hover a, .btn-curriculo:hover a { color: var(--btn-secondary-hover-text); }
+
+.card-name, .card-name-footer {
+  width: 45px; height: 45px; border-radius: var(--radius-md);
+  color: var(--btn-primary-text); background-color: var(--bg-accent); font-size: var(--text-md);
+}
+
+.name h3 { font-size: var(--text-xl); }
+
+.name p, .name-footer p { font-size: var(--text-xs); }
+
+.navegation li { list-style: none; cursor: pointer; }
+
+.section-link:hover, .active { color: var(--text-accent); }
+
+.image-contain, .image-sobre { position: relative; width: 500px; height: 500px; }
+
+.image-contain::before, .image-sobre::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 1; }
+
+.image-contain::before { background-color: var(--color-border); }
+
+.image-contain::after, .image-sobre::after {
+  content: ""; position: absolute; top: 14%; left: 12%; width: 310px; height: 310px;
+  background-color: var(--bg-accent); border-radius: 65px 100px 65px 80px;
+  transform: rotate(-12deg) translateY(var(--parallax-y, 0px)); z-index: 2;
+}
+
+.imagem {
+  position: relative; width: 320px; height: 320px; border-radius: 50%;
+  overflow: hidden; z-index: 3; box-shadow: var(--shadow-md);
+}
+
+.imagem img, .card-image img, .principal-imagem img { width: 100%; height: 100%; object-fit: cover; }
+
+.imagem img { object-position: center top; }
+
+.filtros-tecnologias, .filter-projetos { display: flex; gap: 20px; padding: var(--padding-xs) 0; }
+
+.filtro, .filtro-feedback {
+  border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-pill);
+  background-color: var(--bg-card); color: var(--text-primary); font-weight: 500;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+.filtro { padding: var(--padding-sm) var(--padding-lg); font-size: var(--text-sm); }
+
+.filtro-feedback { padding: var(--padding-sm) var(--padding-md); font-size: var(--text-xs); }
+
+.filtro p, .filtro-feedback p { color: var(--text-primary); font-weight: 500; }
+
+.filtro:hover, .filtro-feedback:hover {
+  background-color: var(--btn-secondary-hover-bg); color: var(--btn-secondary-hover-text);
+  border-color: var(--btn-secondary-hover-border);
+}
+
+.active-filter, .active-filter:hover, .active-filter-feed, .active-filter-feed:hover {
+  background-color: var(--bg-accent); color: var(--btn-primary-text); border-color: transparent;
+}
+
+.active-filter p, .active-filter:hover p, .active-filter-feed p, .active-filter-feed:hover p { color: var(--btn-primary-text); }
+
+.active-filter:hover, .active-filter-feed:hover { background-color: var(--btn-primary-hover-bg); }
+
+#quantidadeCategoria { color: var(--text-secondary); }
+
+.container-projetos {
+  max-width: var(--container); margin: 0 auto; padding: var(--padding-md) 0;
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+.title-projetos { display: flex; justify-content: space-between; align-items: center; }
+
+.left { width: 40%; display: flex; flex-direction: column; gap: 10px; }
+
+.left p { font-size: var(--text-md); }
+
+.right { width: 40%; padding: var(--padding-md) 0; display: flex; justify-content: flex-end; }
+
+#verTodos, .btn-feedbacks a, .ver-todos-link, .link-figma-full {
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--text-md); color: var(--text-accent); font-weight: 600;
+}
+
+#verTodos { font-size: var(--text-lg); }
+
+#verTodos:hover, .btn-feedbacks a:hover, .link-detalhe a:hover, .ver-todos-link:hover, .link-figma-full:hover { color: var(--text-accent-hover); }
+
+.project-tech {
+  border: 1px solid var(--btn-secondary-border); border-radius: var(--radius-pill);
+  padding: 2px var(--padding-sm); font-size: var(--text-xs);
+  color: var(--text-secondary); background-color: var(--bg-section);
+}
+
+.search {
+  width: 100%; padding: var(--padding-md) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--btn-secondary-border);
+}
+
+.search-bar { width: 40%; display: flex; align-items: center; gap: 10px; }
+
+.span-categorias, .span-categoria-feedbacks {
+  color: var(--text-secondary); font-weight: 600; display: flex; align-items: center; gap: 10px;
+}
+
+.span-categorias { font-size: var(--text-sm); }
+
+.span-categoria-feedbacks { font-size: var(--text-xs); }
+
+.span-categorias span, .span-categoria-feedbacks span { font-size: var(--text-xs); color: var(--text-accent); }
+
+.search-input {
+  width: 100%; max-width: 400px; padding: var(--padding-sm); border-radius: var(--radius-pill);
+  border: 1px solid var(--btn-secondary-border); background-color: var(--bg-input);
+  color: var(--text-primary); font-size: var(--text-sm); outline: none;
+}
+
+.search-button {
+  padding: var(--padding-sm) var(--padding-md); border-radius: var(--radius-pill);
+  font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+
+.badge-categoria, .categoria-feedback {
+  background-color: var(--bg-soft); color: var(--text-accent);
+  padding: 4px 12px; border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 600;
+}
+
+.badge-categoria { position: absolute; top: 6px; left: 10px; }
+
+.fixed { width: 50px; }
+
+.btn-primario, .btn-secundario {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius-pill);
+  font-family: var(--font-heading); font-size: var(--text-sm); font-weight: 600; text-decoration: none; cursor: pointer;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 1280px) {
+
+  .container-section, .container-projetos {
+      padding-inline: 24px;
+    }
+
+  :is(.name-nav, .navegation, .button-cv) {
+      width: auto;
+    }
+
+  .image-contain, .image-sobre {
+      width: 400px;
+      height: 400px;
+    }
+
+  .image-contain::after, .image-sobre::after {
+      width: 250px;
+      height: 250px;
+    }
+
+  .imagem {
+      width: 260px;
+      height: 260px;
+    }
+
+}
+
+@media (max-width: 1024px) {
+
+  :is( .title-servicos h2, .title-tecnologias h2, .title-sobre h2, .left h2, .title-feedback .section-header h2, .not-found-header h1, .cta-left h2, .numero-avaliacao h2 ) {
+      font-size: 1.8rem;
+      line-height: 1.25;
+      width: 100%;
+      max-width: 28ch;
+    }
+
+  .image-contain, .image-sobre {
+      width: 340px;
+      height: 340px;
+    }
+
+  .image-contain::after, .image-sobre::after {
+      width: 215px;
+      height: 215px;
+    }
+
+  .imagem {
+      width: 225px;
+      height: 225px;
+    }
+
+  :is(.content-sobre, .title-feedback-page, .card-avaliacao, .sua-opiniao, .adicionar-feedback) {
+      width: 100%;
+    }
+
+  .left {
+      width: 60%;
+    }
+
+  .right {
+      width: 35%;
+    }
+
+  .graphic-projeto:nth-child(2) {
+      border-right: none;
+    }
+
+  .graphic-projeto:nth-child(-n+2) {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+  :is(.content-comentario-principal, .comentario-card, .card-desenho) {
+      width: 100%;
+      min-width: 0;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+  :root {
+      --text-title-sm: 1.55rem;
+      --text-title-md: 1.85rem;
+      --padding-md: 20px;
+      --padding-lg: 24px;
+      --padding-xl: 32px;
+    }
+
+  html {
+      scroll-padding-top: 114px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+  body {
+      overflow-x: hidden;
+    }
+
+  #page {
+      gap: 16px;
+    }
+
+  .container-section, .container-projetos {
+      padding-inline: 16px;
+    }
+
+  :is( .title-servicos h2, .title-tecnologias h2, .title-sobre h2, .left h2, .title-feedback .section-header h2, .not-found-header h1, .cta-left h2, .numero-avaliacao h2 ) {
+      font-size: 1.5rem;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+  :is(.section-header p, .title-sobre p, .content, .left p) {
+      font-size: 0.9375rem; /* 15px: conforto ideal de leitura em telas pequenas */
+      line-height: 1.6;
+    }
+
+  :is( .projetos, .contato, .convite button, .btn-cta-contato, .btn-enviar, .btn-enviar-feedback, .btn-whatsapp, .btn-primario, .btn-secundario, .links-button a ) {
+      min-height: 48px;
+      padding: 12px 20px;
+      font-size: 0.9375rem;
+      justify-content: center;
+    }
+
+  :is( .search-input, .search-input-wrapper input, .feedback-form-card input, .feedback-form-card select, .feedback-form-card textarea, .cliente input, .cargo input, .projeto-slug input, .comentario textarea, .categoria-adicionar select, .form-group input, .form-group textarea ) {
+      max-width: 100%;
+      font-size: 1rem;
+      min-height: 48px;
+      padding: 12px 14px;
+    }
+
+  .search {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+  .search-bar {
+      width: 100%;
+    }
+
+  .search-button {
+      min-width: 48px;
+      min-height: 48px;
+    }
+
+  :is(.filtros-tecnologias, .filter-projetos, .span-categorias, .span-categoria-feedbacks) {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      gap: 8px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+  :is(.filtros-tecnologias, .filter-projetos, .span-categorias, .span-categoria-feedbacks)::-webkit-scrollbar {
+      display: none;
+    }
+
+  :is(.filtro, .filtro-feedback) {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 8px 16px;
+      scroll-snap-align: start;
+    }
+
+  .information-button :is(.projetos, .contato) {
+      width: 100%;
+    }
+
+  .image-contain, .image-sobre {
+      width: 260px;
+      height: 260px;
+      margin-inline: auto;
+    }
+
+  .image-contain::after, .image-sobre::after {
+      width: 165px;
+      height: 165px;
+      top: 16%;
+      left: 14%;
+    }
+
+  .imagem {
+      width: 175px;
+      height: 175px;
+    }
+
+  :is(.title-projetos, .title-feedback) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+  :is(.left, .right, .btn-feedbacks) {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+  :is( .services-group, .tech-card, .content-feedback, .grid-feedbacks, .aditional-informations, .sidebar-detalhes, .feedback-form-grid, .grid-adicionar-feedback ) {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+  :is(#graphic1, #graphic3, .graphic-projeto) {
+      border-right: none;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+  :is(.outros-projetos-header, .projeto-pagination) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+  :is(.card-info-footer, .card-navigation-footer, #cardDev) {
+      width: 100%;
+    }
+
+  :is( .service-card, .tecnologia-card, .destaque, .card-feedback, .filtro, .filtro-feedback, .chip-btn ):active {
+      transform: scale(0.985);
+    }
+
+}
+
+@media (max-width: 380px) {
+
+  :is(.name h3, .name-footer h3) {
+      font-size: var(--text-lg);
+    }
+
+  :is(.card-name, .card-name-footer) {
+      width: 38px;
+      height: 38px;
+      font-size: var(--text-sm);
+    }
+
+  :is(.image-contain, .image-sobre) {
+      width: 220px;
+      height: 220px;
+    }
+
+  :is(.image-contain::after, .image-sobre::after) {
+      width: 140px;
+      height: 140px;
+    }
+
+  .imagem {
+      width: 150px;
+      height: 150px;
+    }
+
+  :is(.feedback-metrics, .resumo-numeros) {
+      grid-template-columns: 1fr;
+    }
+
+}
+
+@keyframes slideUpSheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }

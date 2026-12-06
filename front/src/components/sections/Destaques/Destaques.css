@@ -1,0 +1,10 @@
+/* ================= DESTAQUES ================= */
+
+.container-destaques {
+  width: 100%; position: relative;
+}
+
+.container-destaques {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+  overflow: hidden; gap: 25px; padding: var(--padding-sm) 0;
+}
