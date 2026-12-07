@@ -133,6 +133,24 @@ export const STATIC_ROUTES = [
     priority: 0.5,
     inSitemap: false,
   },
+  {
+    path: '/politica-de-privacidade',
+    title: 'Política de Privacidade | Mayckon Duarte',
+    description:
+      'Saiba como o portfólio de Mayckon Duarte trata dados pessoais, cookies e ferramentas de análise, em conformidade com a LGPD.',
+    changefreq: 'yearly',
+    priority: 0.3,
+    inSitemap: true,
+  },
+  {
+    path: '/termos-de-uso',
+    title: 'Termos de Uso | Mayckon Duarte',
+    description:
+      'Consulte os termos de uso do portfólio de Mayckon Duarte, incluindo condições de uso, propriedade intelectual e responsabilidades.',
+    changefreq: 'yearly',
+    priority: 0.3,
+    inSitemap: true,
+  },
 ];
 
 const normalizedProjects = projetos.filter((projeto) => projeto?.slug);
@@ -284,7 +302,8 @@ export function buildGlobalJsonLd(siteUrl) {
       '@type': 'WebSite',
       '@id': websiteId,
       url: `${base}/`,
-      name: SITE.defaultTitle,
+      name: 'MayckonDev',
+      alternateName: 'Mayckon Duarte',
       description: SITE.defaultDescription,
       inLanguage: SITE.language,
       publisher: { '@id': personId },

@@ -70,6 +70,13 @@ function FooterPage() {
                     </span>
                 </div>
             </div>
+            <div className="footer-bottom">
+                <p>© {new Date().getFullYear()} Mayckon Duarte. Todos os direitos reservados.</p>
+                <nav className="footer-legal-links" aria-label="Links legais">
+                    <Link to="/politica-de-privacidade">Política de Privacidade</Link>
+                    <Link to="/termos-de-uso">Termos de Uso</Link>
+                </nav>
+            </div>
         </Section>
     )
 }

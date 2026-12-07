@@ -116,6 +116,42 @@
   color: var(--text-accent);
 }
 
+.footer-bottom {
+  width: 100%;
+  padding: 16px 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom p {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-legal-links a {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-legal-links a:hover {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 1024px) {
   .container-footer {
     flex-direction: column;
@@ -138,6 +174,17 @@
   #cardDev {
     justify-content: center;
     gap: 16px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 24px;
+  }
+
+  .footer-legal-links {
+    justify-content: center;
   }
 }
 

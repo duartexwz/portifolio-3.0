@@ -88,6 +88,19 @@
   font-family: var(--font-heading);
 }
 
+.convite #cvSobre {
+  padding: 0;
+}
+
+.convite #cvSobre .download-curriculo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: inherit;
+}
+
 @media (max-width: 1024px) {
   .container-sobre {
     flex-direction: column;

@@ -1,29 +1,20 @@
 import process from 'node:process';
 
 /**
- * Resolve a URL pública do site em tempo de build.
+ * Resolve a URL pública do site usada em canonical, Open Graph, Twitter Cards,
+ * sitemap, robots e dados estruturados.
  *
- * Ordem de prioridade:
- * 1. VITE_SITE_URL (definida manualmente na Vercel ou no .env de build)
- * 2. VERCEL_PROJECT_PRODUCTION_URL (injetada automaticamente pela Vercel)
- * 3. VERCEL_URL (preview deployments)
- * 4. fallback com o domínio de produção atual do projeto
+ * O domínio oficial de produção é fixo para que previews e builds locais não
+ * publiquem URLs diferentes no canonical. Use `VITE_SITE_URL` apenas se o site
+ * mudar de domínio.
  */
-const FALLBACK_URL = 'https://portifolio-3-0-iota.vercel.app';
+const OFFICIAL_URL = 'https://mayckondev.vercel.app';
 
 export function resolveSiteUrl(env = process.env) {
   const explicita = env.VITE_SITE_URL || env.SITE_URL;
   if (explicita) return normalize(explicita);
 
-  if (env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-
-  if (env.VERCEL_URL) {
-    return `https://${env.VERCEL_URL}`;
-  }
-
-  return FALLBACK_URL;
+  return OFFICIAL_URL;
 }
 
 export const SITE_URL = resolveSiteUrl();

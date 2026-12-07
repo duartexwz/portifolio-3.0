@@ -124,39 +124,36 @@ export function useScrollEffects(dependencia) {
 
           // Mede antes de aplicar o estado inicial para não considerar o
           // deslocamento do próprio reveal.
-          const limite = window.innerHeight * 0.92;
-          const naTela = [];
+          const alturaViewport = window.innerHeight;
           const abaixo = [];
 
           novos.forEach((el) => {
             const topo = el.getBoundingClientRect().top;
 
-            if (topo < 0) return;
+            // Tudo que já está visível na tela inicial (inclusive elementos
+            // parcialmente acima do topo) permanece visível: o conteúdo above
+            // the fold não pode depender de scroll nem de JavaScript para
+            // aparecer (Googlebot, LCP e usuários com JS lento).
+            if (topo <= alturaViewport) return;
 
-            if (topo < limite) naTela.push(el);
-            else abaixo.push(el);
+            abaixo.push(el);
           });
 
-          const paraEsconder = naTela.concat(abaixo);
-          if (!paraEsconder.length) return true;
+          if (!abaixo.length) return true;
 
-          paraEsconder.forEach((el) => el.classList.add('is-revealing'));
+          abaixo.forEach((el) => el.classList.add('is-revealing'));
 
-          gsap.set(paraEsconder, {
+          gsap.set(abaixo, {
             opacity: 0,
             y: 10,
           });
 
-          if (naTela.length) animarReveal(naTela);
-
-          if (abaixo.length) {
-            ScrollTrigger.batch(abaixo, {
-              interval: 0.05,
-              start: 'top 92%',
-              once: true,
-              onEnter: (batch) => animarReveal(batch),
-            });
-          }
+          ScrollTrigger.batch(abaixo, {
+            interval: 0.05,
+            start: 'top 92%',
+            once: true,
+            onEnter: (batch) => animarReveal(batch),
+          });
 
           return true;
         }

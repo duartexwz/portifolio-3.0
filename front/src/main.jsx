@@ -5,6 +5,7 @@ import './index.css'
 import App from './App.jsx'
 import { initGoogleAnalytics } from './services/analytics.js'
 
+// Só inicializa o GA se o usuário já tiver aceitado os cookies analíticos.
 initGoogleAnalytics()
 
 createRoot(document.getElementById('root')).render(

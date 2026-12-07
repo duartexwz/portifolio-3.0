@@ -15,6 +15,9 @@ import ScrollToHash from './components/layout/ScrollToHash.jsx';
 import FooterPage from './components/ui/Footer/Footer.jsx';
 import FeedbackPage from './pages/FeedBacks/FeedBacks.jsx';
 import ProjetoNaoEncontrado from './pages/NotFound/NotFound.jsx';
+import PoliticaPrivacidade from './pages/PoliticaPrivacidade/PoliticaPrivacidade.jsx';
+import TermosUso from './pages/TermosUso/TermosUso.jsx';
+import CookieConsent from './components/ui/CookieConsent/CookieConsent.jsx';
 import SeoManager from './components/seo/SeoManager.jsx';
 import { useScrollEffects } from './hooks/useScrollEffects.js';
 import ScrollToTop from './components/layout/ScrollToTop.jsx';
@@ -62,9 +65,12 @@ function App() {
           <Route path="/servicos" element={<Services level="h1" />} />
           <Route path="/projetos/:slug" element={<ProjetosDetalhes />} />
           <Route path="/feedbacks" element={<FeedbackPage />} />
+          <Route path="/politica-de-privacidade" element={<PoliticaPrivacidade />} />
+          <Route path="/termos-de-uso" element={<TermosUso />} />
           <Route path="*" element={<ProjetoNaoEncontrado />} />
         </Routes>
       </main>
+      <CookieConsent />
     </>
   );
 }
