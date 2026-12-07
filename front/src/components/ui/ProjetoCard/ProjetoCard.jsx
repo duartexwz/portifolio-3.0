@@ -8,7 +8,12 @@ function ProjetoCard({ titulo, subtitulo, imagem, tecnologias = [], slug, catego
                 {categoria && (
                     <span className="badge-categoria">{categoria}</span>
                 )}
-                <img src={imagem} alt={titulo} />
+                <img
+                    src={imagem}
+                    alt={`${titulo} — projeto desenvolvido por Mayckon Duarte`}
+                    loading="lazy"
+                    decoding="async"
+                />
             </div>
             <div className="title-card">
                 <h3>{titulo}</h3>

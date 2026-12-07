@@ -5,7 +5,7 @@ import CardContato from '../../ui/CardContato/CardContato.jsx';
 import logo from '/src/assets/perfil-site.jpg';
 import './SobreMim.css';
 
-function SobreMim() {
+function SobreMim({ level = 'h2' }) {
     const [modalAberta, setModalAberta] = useState(false);
 
     return (
@@ -14,12 +14,20 @@ function SobreMim() {
                 <div className="imagem-sobre">
                     <div className="image-sobre">
                         <div className="imagem">
-                            <img src={logo} alt="Imagem de perfil do Dev" />
+                            <img
+                                src={logo}
+                                alt="Mayckon Duarte, desenvolvedor Full-Stack em Brasília"
+                                width="320"
+                                height="320"
+                                loading="lazy"
+                                decoding="async"
+                            />
                         </div>
                     </div>
                 </div>
                 <div className="content-sobre">
                     <SectionHeader
+                        level={level}
                         subtitle='SOBRE MIM'
                         title='Sou Mayckon, Desenvolvedor Full-Stack focado em soluções Reais e Escaláveis'
                         description='Desenvolvedor Full-Stack especializado em criar sistemas web escaláveis com Python, PostgreSQL, JavaScript, React e TypeScript. Atuo de ponta a ponta — do banco de dados ao deploy — com experiência em e-commerces, agendamentos e reservas, sempre priorizando segurança, testes automatizados e alta disponibilidade.'

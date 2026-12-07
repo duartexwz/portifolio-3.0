@@ -149,7 +149,7 @@ function FeedbackPage() {
                     <div className="title-section">
                         <Breadcrumb
                             items={[
-                                { label: 'Início', path: '/home' },
+                                { label: 'Início', path: '/' },
                                 { label: 'FeedBacks', path: '/feedbacks' },
                                 { label: 'Todos os Feedbacks' },
                             ]}
@@ -157,6 +157,7 @@ function FeedbackPage() {
                         <div className="container-avaliacao">
                             <div className="title-feedback-page">
                                 <SectionHeader
+                                    level="h1"
                                     subtitle='FEEDBACK DOS CLIENTES'
                                     title='O que meus clientes dizem sobre trabalhar comigo'
                                     description='Resultados reais e relacionamentos de confiança. Veja a opinião de quem já viveu o processo do briefing à entrega.'

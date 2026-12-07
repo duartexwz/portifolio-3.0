@@ -4,12 +4,12 @@ import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 
 const NAV_ITEMS = [
-    { label: 'Home', to: '/home#home', hash: '#home', icon: 'fa-solid fa-house' },
-    { label: 'Serviços', to: '/home#services', hash: '#services', icon: 'fa-solid fa-layer-group' },
-    { label: 'Tecnologias', to: '/home#tecnologias', hash: '#tecnologias', icon: 'fa-solid fa-code' },
-    { label: 'Sobre', to: '/home#sobre', hash: '#sobre', icon: 'fa-solid fa-user' },
-    { label: 'Destaques', to: '/home#projetosDestaques', hash: '#projetosDestaques', icon: 'fa-solid fa-star' },
-    { label: 'Feedback', to: '/home#feedback', hash: '#feedback', icon: 'fa-solid fa-comment-dots' },
+    { label: 'Home', to: '/#home', hash: '#home', icon: 'fa-solid fa-house' },
+    { label: 'Serviços', to: '/#services', hash: '#services', icon: 'fa-solid fa-layer-group' },
+    { label: 'Tecnologias', to: '/#tecnologias', hash: '#tecnologias', icon: 'fa-solid fa-code' },
+    { label: 'Sobre', to: '/#sobre', hash: '#sobre', icon: 'fa-solid fa-user' },
+    { label: 'Destaques', to: '/#projetosDestaques', hash: '#projetosDestaques', icon: 'fa-solid fa-star' },
+    { label: 'Feedback', to: '/#feedback', hash: '#feedback', icon: 'fa-solid fa-comment-dots' },
 ];
 
 function NavBar() {
@@ -19,7 +19,7 @@ function NavBar() {
     const menuOpen = openRoute === currentRoute;
 
     const getLinkClasses = (targetHash) => {
-        if (pathname !== '/home') return 'section-link';
+        if (pathname !== '/') return 'section-link';
 
         const isCurrent =
             hash === targetHash ||
@@ -54,7 +54,7 @@ function NavBar() {
         <>
             <Section id="nav">
                 <nav className="nav-bar" aria-label="Navegação principal">
-                    <Link to="/home#home" className="name-nav" style={{ textDecoration: 'none' }}>
+                    <Link to="/#home" className="name-nav" style={{ textDecoration: 'none' }}>
                         <div className="card-name">
                             <h4>MD</h4>
                         </div>
@@ -112,7 +112,7 @@ function NavBar() {
                 aria-label="Menu lateral"
             >
                 <div className="mobile-drawer-header">
-                    <Link to="/home#home" className="mobile-drawer-brand" onClick={closeMenu}>
+                    <Link to="/#home" className="mobile-drawer-brand" onClick={closeMenu}>
                         <div className="card-name">
                             <h4>MD</h4>
                         </div>
@@ -137,7 +137,7 @@ function NavBar() {
                         <ul className="mobile-drawer-list">
                             {NAV_ITEMS.map((item) => {
                                 const isActive =
-                                    pathname === '/home' &&
+                                    pathname === '/' &&
                                     (hash === item.hash || (item.hash === '#home' && (hash === '' || hash === '#home')));
                                 return (
                                     <li key={item.hash}>

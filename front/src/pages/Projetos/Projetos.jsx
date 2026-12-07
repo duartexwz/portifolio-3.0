@@ -41,11 +41,12 @@ function Projetos() {
                         <div className="left">
                             <Breadcrumb
                                 items={[
-                                    { label: 'Início', path: '/home' },
+                                    { label: 'Início', path: '/' },
                                     { label: 'Projetos' }
                                 ]}
                             ></Breadcrumb>
                             <SectionHeader
+                                level="h1"
                                 subtitle='PROJETOS'
                                 title='Projetos em Destaque'
                                 description='Aplicativos, sites e sistemas que desenhei e desenvolvi, do primeiro wireframe até o produto no ar.'
@@ -109,7 +110,12 @@ function Projetos() {
                             <div className="projeto-principal">
                                 <div className="principal-imagem">
                                     <span className="badge-categoria">{projetoPrincipal.categoria}</span>
-                                    <img src={projetoPrincipal.imagem} alt={projetoPrincipal.titulo} />
+                                    <img
+                                        src={projetoPrincipal.imagem}
+                                        alt={`${projetoPrincipal.titulo} — projeto desenvolvido por Mayckon Duarte`}
+                                        loading="eager"
+                                        decoding="async"
+                                    />
                                 </div>
 
                                 <div className="principal-info">

@@ -3,7 +3,7 @@ import './Breadcrumb.css';
 
 function Breadcrumb({ items }) {
     return (
-        <nav className="navigation-page" ara-label="Breadcump">
+        <nav className="navigation-page" aria-label="Breadcrumb">
             {items.map((item, index) => {
                 const isLast = index === items.length - 1;
 

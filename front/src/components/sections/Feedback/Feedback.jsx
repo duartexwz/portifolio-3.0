@@ -6,13 +6,9 @@ import { Link } from 'react-router-dom';
 import { useFeedbacks } from '../../../hooks/useFeedbacks.js';
 import './Feedback.css';
 
-function FeedBack() {
+function FeedBack({ level = 'h2' }) {
 
     const { feedbacks, loading } = useFeedbacks();
-
-    if (loading) {
-        return <p>Carregando depoimentos...</p>;
-    }
 
     const destaquesFiltrados = feedbacks
         .filter((f) => f.destaque === true)
@@ -21,6 +17,7 @@ function FeedBack() {
         <Section id="feedback">
             <div className="title-feedback">
                 <SectionHeader
+                    level={level}
                     subtitle='DEPOIMENTOS'
                     title='O que dizem sobre meu trabalho'
                 />
@@ -31,6 +28,7 @@ function FeedBack() {
                 </div>
             </div>
             <div className="content-feedback">
+                {loading && typeof window !== 'undefined' && <p>Carregando depoimentos...</p>}
                 {destaquesFiltrados.map((feedbacks) => (
                     <FeedBackCard
                         key={feedbacks.id}

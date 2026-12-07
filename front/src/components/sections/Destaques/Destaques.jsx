@@ -7,7 +7,7 @@ import { useState } from 'react';
 import './Destaques.css';
 
 
-function Destaques() {
+function Destaques({ level = 'h2' }) {
     const categoriaProjetos = ['Todas', ...new Set(projetos.map((p) => p.categoria))]
     const [categoriaProjetoAtiva, setCategoriaProjetoAtiva] = useState('Todas');
 
@@ -21,6 +21,7 @@ function Destaques() {
                 <div className="title-projetos">
 
                     <SectionHeader
+                        level={level}
                         subtitle='PROJETOS'
                         title='Projetos em Destaque'
                         description='Uma seção com meus trabalhos mais recentes. Clique para ver o estudo de caso completo.'

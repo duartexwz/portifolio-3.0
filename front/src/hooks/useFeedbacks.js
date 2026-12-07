@@ -21,8 +21,10 @@ async function buscarDadosFeedbacks() {
 export function useFeedbacks() {
     // 1. Inicializa o estado lendo direto do localStorage (evita loading na reentrada)
     const [feedbacks, setFeedbacks] = useState(() => {
+        if (typeof window === 'undefined') return [];
+
         try {
-            const salvo = localStorage.getItem(CACHE_KEY);
+            const salvo = window.localStorage.getItem(CACHE_KEY);
             return salvo ? JSON.parse(salvo) : [];
         } catch {
             return [];
@@ -35,7 +37,7 @@ export function useFeedbacks() {
     const salvarEAtualizar = useCallback((dadosFormatados) => {
         setFeedbacks(dadosFormatados);
         try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify(dadosFormatados));
+            window.localStorage.setItem(CACHE_KEY, JSON.stringify(dadosFormatados));
         } catch (e) {
             console.warn('Limite do localStorage atingido:', e);
         }
@@ -64,7 +66,11 @@ export function useFeedbacks() {
 
         carregarInicial();
 
-        const channelName = `feedbacks-realtime-${crypto.randomUUID()}`;
+        const identificador =
+            typeof crypto !== 'undefined' && crypto.randomUUID
+                ? crypto.randomUUID()
+                : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        const channelName = `feedbacks-realtime-${identificador}`;
         const channel = supabase
             .channel(channelName)
             .on(

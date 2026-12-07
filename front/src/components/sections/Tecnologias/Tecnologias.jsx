@@ -4,7 +4,7 @@ import Section from '../../layout/Section.jsx';
 import { useState } from 'react';
 import './Tecnologias.css';
 
-function Tecnologias() {
+function Tecnologias({ level = 'h2' }) {
     const categorias = ['Todas', ...new Set(tecnologias.map((t) => t.categoria))]
     const [categoriaAtiva, setCategoriaAtiva] = useState('Todas');
 
@@ -17,6 +17,7 @@ function Tecnologias() {
             <div className="container-tecnologias">
                 <div className="title-tecnologias">
                     <SectionHeader
+                        level={level}
                         subtitle='TECNOLOGIAS'
                         title='Ferramentas que uso no dia a dia'
                     />

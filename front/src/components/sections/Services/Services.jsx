@@ -32,12 +32,13 @@ function getWhatsappLink(servico) {
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
 }
 
-function Services() {
+function Services({ level = 'h2' }) {
     return (
         <Section id='services'>
             <div className="container-servicos">
                 <div className="title-servicos">
                     <SectionHeader
+                        level={level}
                         subtitle="SERVIÇOS"
                         title="Soluções digitais que transformam ideias em resultados"
                     />

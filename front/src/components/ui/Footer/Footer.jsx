@@ -8,7 +8,7 @@ function FooterPage() {
     const { pathname, hash } = useLocation();
 
     const getLinkClasses = (targetHash) => {
-        if (pathname != '/home') return 'section-link '
+        if (pathname != '/') return 'section-link '
 
 
         const isCurrent =
@@ -23,7 +23,7 @@ function FooterPage() {
         <Section id="footerPage">
             <div className="container-footer">
                 <div className="card-info-footer">
-                    <Link to='/home#home' className='name-nav-footer' style={{ textDecoration: 'none' }}>
+                    <Link to='/#home' className='name-nav-footer' style={{ textDecoration: 'none' }}>
                         <div className="card-name-footer">
                             <h4>MD</h4>
                         </div>
@@ -38,22 +38,22 @@ function FooterPage() {
                     <div className="navegation">
                         <ul className="sections">
                             <li className="section-footer ">
-                                <Link to='/home#home' className={getLinkClasses('#home')}>Home</Link>
+                                <Link to='/#home' className={getLinkClasses('#home')}>Home</Link>
                             </li>
                             <li className="section-footer">
-                                <Link to='/home#services' className={getLinkClasses('#services')}>Serviços</Link>
+                                <Link to='/#services' className={getLinkClasses('#services')}>Serviços</Link>
                             </li>
                             <li className="section-footer">
-                                <Link to='/home#tecnologias' className={getLinkClasses('#tecnologias')}>Tecnologias</Link>
+                                <Link to='/#tecnologias' className={getLinkClasses('#tecnologias')}>Tecnologias</Link>
                             </li>
                             <li className="section-footer">
-                                <Link to='/home#sobre' className={getLinkClasses('#sobre')}>Sobre</Link>
+                                <Link to='/#sobre' className={getLinkClasses('#sobre')}>Sobre</Link>
                             </li>
                             <li className="section-footer">
-                                <Link to='/home#projetosDestaques' className={getLinkClasses('#projetosDestaques')}>Destaques</Link>
+                                <Link to='/#projetosDestaques' className={getLinkClasses('#projetosDestaques')}>Destaques</Link>
                             </li>
                             <li className="section-footer">
-                                <Link to='/home#feedback' className={getLinkClasses('#feedback')}>FeedBack</Link>
+                                <Link to='/#feedback' className={getLinkClasses('#feedback')}>FeedBack</Link>
                             </li>
                         </ul>
                     </div>

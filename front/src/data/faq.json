@@ -1,0 +1,22 @@
+[
+  {
+    "pergunta": "Quais serviços de desenvolvimento web você oferece?",
+    "resposta": "Crio sites institucionais, landing pages de alta conversão, sistemas web sob medida, APIs, painéis administrativos e automações em Python. Atuo do planejamento e UI/UX até o deploy, com foco em performance, segurança e experiência do usuário."
+  },
+  {
+    "pergunta": "Quanto tempo leva para criar um site ou sistema web?",
+    "resposta": "O prazo varia com o escopo. Uma landing page costuma ficar pronta em 1 a 2 semanas; um site institucional leva de 2 a 3 semanas; sistemas com agendamento, pagamentos ou painel administrativo costumam levar de 4 a 12 semanas. Após o briefing, envio um cronograma com etapas e datas de entrega."
+  },
+  {
+    "pergunta": "Quais tecnologias você utiliza no desenvolvimento?",
+    "resposta": "Trabalho principalmente com Python, FastAPI, PostgreSQL e Docker no back-end, e React, JavaScript, TypeScript, HTML e CSS no front-end. Também integro Mercado Pago, Supabase, Cloudflare R2 e serviços de e-mail, sempre escolhendo a stack mais adequada para cada projeto."
+  },
+  {
+    "pergunta": "Você atende clientes de outras cidades ou apenas em Brasília?",
+    "resposta": "Atendo clientes de todo o Brasil de forma remota. Moro em Brasília, mas o processo de briefing, alinhamentos, entregas e suporte acontece por videochamada, WhatsApp e e-mail, com acompanhamento transparente em cada etapa."
+  },
+  {
+    "pergunta": "Como funciona o orçamento e a contratação?",
+    "resposta": "O primeiro contato é gratuito. Você explica a ideia, eu faço perguntas sobre objetivos e funcionalidades e envio uma proposta com escopo, prazo e valor. O projeto começa após a aprovação, com entregas incrementais e ambiente de testes para você acompanhar tudo antes de ir ao ar."
+  }
+]

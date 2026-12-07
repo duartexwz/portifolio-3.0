@@ -8,7 +8,7 @@ import './NotFound.css';
 function ProjetoNaoEncontrado({ slugBuscado }) {
     const [termo, setTermo] = useState('');
     const navigate = useNavigate();
-
+    const paginaGenerica = !slugBuscado;
     const buscando = termo.trim().length > 0;
 
     const sugestoes = projetos
@@ -28,11 +28,20 @@ function ProjetoNaoEncontrado({ slugBuscado }) {
             <section className={`not-found-container ${buscando ? 'is-searching' : ''}`}>
                 <div className={`not-found-header ${buscando ? 'is-searching' : ''}`}>
                     <span className="error-code">404 // ROTA_INVÁLIDA</span>
-                    <h1>Projeto não encontrado</h1>
+                    <h1>{paginaGenerica ? 'Página não encontrada' : 'Projeto não encontrado'}</h1>
                     <p>
-                        Não encontramos nenhum registro para{' '}
-                        <code>/projetos/{slugBuscado}</code>. Ele pode ter sido movido,
-                        renomeado ou o endereço foi digitado incorretamente.
+                        {paginaGenerica ? (
+                            <>
+                                A página que você procura não existe ou foi movida. Volte para a
+                                home ou explore os projetos abaixo.
+                            </>
+                        ) : (
+                            <>
+                                Não encontramos nenhum registro para{' '}
+                                <code>/projetos/{slugBuscado}</code>. Ele pode ter sido movido,
+                                renomeado ou o endereço foi digitado incorretamente.
+                            </>
+                        )}
                     </p>
 
                     <div className="not-found-actions">

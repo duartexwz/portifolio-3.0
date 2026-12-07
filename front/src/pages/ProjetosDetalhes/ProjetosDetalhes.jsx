@@ -57,7 +57,7 @@ function ProjetosDetalhes() {
                 <div className="title-projetos-detalhes">
                     <Breadcrumb
                         items={[
-                            { label: 'Início', path: '/home' },
+                            { label: 'Início', path: '/' },
                             { label: 'Projetos', path: '/projetos' },
                             { label: projeto.titulo }
                         ]}
@@ -68,6 +68,7 @@ function ProjetosDetalhes() {
                         </span>
                     )}
                     <SectionHeader
+                        level="h1"
                         subtitle="DETALHES DO PROJETO"
                         title={projeto.titulo}
                         description={projeto.resumo || projeto.subtitulo}
@@ -144,8 +145,10 @@ function ProjetosDetalhes() {
                 <div className="imagem-card">
                     <img
                         src={projeto.imagem}
-                        alt={projeto.titulo}
+                        alt={`${projeto.titulo} — capa do estudo de caso`}
                         className="image-capa"
+                        fetchPriority="high"
+                        decoding="async"
                     />
                 </div>
             </div>
@@ -236,7 +239,9 @@ function ProjetosDetalhes() {
                                     <figure key={index} className="tela-card">
                                         <img
                                             src={tela.imagem || tela}
-                                            alt={tela.legenda || `Tela ${index + 1}`}
+                                            alt={tela.legenda || `${projeto.titulo} — tela ${index + 1}`}
+                                            loading="lazy"
+                                            decoding="async"
                                         />
                                         {tela.legenda && (
                                             <figcaption>{tela.legenda}</figcaption>
