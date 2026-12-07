@@ -51,6 +51,49 @@ export const SITE = {
   ],
 };
 
+/**
+ * Navegação principal exposta ao Google como `SiteNavigationElement`.
+ * As URLs correspondem às rotas e âncoras reais do projeto (Navbar/App.jsx).
+ */
+export const SITE_NAVIGATION = [
+  {
+    position: 1,
+    name: 'Home',
+    description: 'Portfólio de Mayckon Duarte, desenvolvedor Full-Stack em Brasília.',
+    path: '/',
+  },
+  {
+    position: 2,
+    name: 'Projetos',
+    description: 'Estudos de caso de sites, sistemas web, e-commerces e APIs.',
+    path: '/projetos',
+  },
+  {
+    position: 3,
+    name: 'Feedbacks',
+    description: 'Depoimentos de clientes sobre sites, sistemas e landing pages.',
+    path: '/feedbacks',
+  },
+  {
+    position: 4,
+    name: 'Sobre',
+    description: 'Conheça a trajetória e a experiência de Mayckon Duarte.',
+    path: '/#sobre',
+  },
+  {
+    position: 5,
+    name: 'Serviços',
+    description: 'Criação de sites, sistemas web sob medida, APIs e automações.',
+    path: '/#services',
+  },
+  {
+    position: 6,
+    name: 'Contato',
+    description: 'Fale com Mayckon Duarte e solicite um orçamento para seu projeto.',
+    path: '/#feedback',
+  },
+];
+
 export const DEFAULT_ROBOTS =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 export const NOINDEX_ROBOTS = 'noindex, follow, max-image-preview:large';
@@ -340,6 +383,22 @@ export function buildGlobalJsonLd(siteUrl) {
           itemOffered: { '@type': 'Service', name: servico },
         })),
       },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      '@id': `${base}/#site-navigation`,
+      name: 'Navegação principal do site',
+      description: 'Principais seções e páginas do portfólio de Mayckon Duarte.',
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      numberOfItems: SITE_NAVIGATION.length,
+      itemListElement: SITE_NAVIGATION.map((item) => ({
+        '@type': 'SiteNavigationElement',
+        position: item.position,
+        name: item.name,
+        description: item.description,
+        url: absoluteUrl(base, item.path),
+      })),
     },
   ];
 }

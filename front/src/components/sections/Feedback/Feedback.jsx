@@ -20,6 +20,7 @@ function FeedBack({ level = 'h2' }) {
                     level={level}
                     subtitle='DEPOIMENTOS'
                     title='O que dizem sobre meu trabalho'
+                    description='Avaliações reais de clientes sobre os sites, sistemas e landing pages que desenvolvi.'
                 />
                 <div className="btn-feedbacks">
                     <Link id="verTodosFeedbacks" to='/feedbacks'>

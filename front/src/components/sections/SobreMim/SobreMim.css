@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   overflow-wrap: break-word;
-  gap: 28px;
+  gap: 1.75rem;
   padding: var(--padding-md) 0;
 }
 
@@ -26,7 +26,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .title-sobre p,
@@ -41,8 +41,8 @@
 .aditional-informations {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 36px;
-  border-bottom: 1px solid var(--btn-secondary-border);
+  gap: 1.5rem 2.25rem;
+  border-bottom: 0.0625rem solid var(--btn-secondary-border);
   padding: var(--padding-md) 0;
 }
 
@@ -50,7 +50,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .detalhes span {
@@ -71,17 +71,17 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 1rem;
   padding: var(--padding-md) 0 0;
 }
 
 .convite button {
-  padding: 12px 24px;
+  padding: 0.75rem 1.5rem;
   border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0.625rem;
   font-size: var(--text-sm);
   cursor: pointer;
   font-weight: 600;
@@ -97,15 +97,15 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 12px 24px;
+  padding: 0.75rem 1.5rem;
   border-radius: inherit;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 64rem) {
   .container-sobre {
     flex-direction: column;
     align-items: stretch;
-    gap: 24px;
+    gap: 1.5rem;
   }
 
   .content-sobre {
@@ -113,16 +113,16 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   .container-sobre {
-    padding: 16px 0 24px;
-    gap: 20px;
+    padding: 1rem 0 1.5rem;
+    gap: 1.25rem;
   }
 
   .aditional-informations {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 18px 0;
+    gap: 1rem;
+    padding: 1.125rem 0;
   }
 
   .detalhes p {
@@ -132,8 +132,8 @@
   .convite {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    padding-top: 16px;
+    gap: 0.75rem;
+    padding-top: 1rem;
   }
 
   .convite button {

@@ -4,8 +4,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   border-radius: var(--radius-pill);
   background-color: var(--bg-soft);
   color: var(--text-accent);
@@ -15,13 +15,13 @@
 
 .sidebar-card,
 .pagination-link {
-  border: 1px solid var(--btn-secondary-border);
+  border: 0.0625rem solid var(--btn-secondary-border);
   border-radius: var(--radius-md);
 }
 
 .sidebar-card {
   background-color: var(--bg-card);
-  padding: 20px;
+  padding: 1.25rem;
   box-shadow: var(--shadow-xs);
   width: 100%;
   min-width: 0;
@@ -56,29 +56,29 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .links-grid,
 .informations {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 1.75rem;
   min-width: 0;
 }
 
 .links-button {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .links-button a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 22px;
+  gap: 0.625rem;
+  padding: 0.75rem 1.375rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
   font-size: var(--text-sm);
@@ -90,14 +90,14 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   background-color: var(--bg-section);
-  border: 1px solid var(--color-border);
+  border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
 
 .graphic-projeto {
-  padding: 18px 22px;
-  border-right: 1px solid var(--color-border);
+  padding: 1.125rem 1.375rem;
+  border-right: 0.0625rem solid var(--color-border);
   min-width: 0;
 }
 
@@ -109,7 +109,7 @@
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.05em;
-  margin-bottom: 4px;
+  margin-bottom: 0.25rem;
 }
 
 .graphic-card h5 {
@@ -121,17 +121,17 @@
 .card-image-project {
   width: 100%;
   background-color: var(--bg-section);
-  border: 1px solid var(--color-border);
+  border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--padding-sm);
-  margin-top: 20px;
+  margin-top: 1.25rem;
 }
 
 .imagem-card {
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
-  max-height: 480px;
+  max-height: 30rem;
 }
 
 .image-capa,
@@ -146,23 +146,23 @@
 }
 
 .tela-card img {
-  height: 180px;
+  height: 11.25rem;
 }
 
 .content-projetos-detalhes {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) 310px;
-  gap: 36px;
+  grid-template-columns: minmax(0, 2fr) 19.375rem;
+  gap: 2.25rem;
   align-items: start;
-  margin-top: 28px;
+  margin-top: 1.75rem;
 }
 
 .study-block {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--color-border);
+  gap: 1.125rem;
+  padding-bottom: 2rem;
+  border-bottom: 0.0625rem solid var(--color-border);
   min-width: 0;
 }
 
@@ -175,7 +175,7 @@
   font-size: var(--text-xl);
   font-weight: 700;
   color: var(--text-primary);
-  margin: 4px 0 10px;
+  margin: 0.25rem 0 0.625rem;
 }
 
 .title-informations p:not(#subtitle) {
@@ -189,36 +189,36 @@
 .telas-grid,
 .resultados-grid {
   display: grid;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .pontos-dor {
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(13.125rem, 1fr));
 }
 
 .entregas-grid {
   list-style: none;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(14.375rem, 1fr));
 }
 
 .processo-grid {
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 }
 
 .telas-grid {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(13.75rem, 1fr));
 }
 
 .resultados-grid {
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 }
 
 .ponto-dor,
 .processo-card,
 .resultado-card {
-  padding: 16px;
+  padding: 1rem;
   background-color: var(--bg-section);
-  border: 1px solid var(--color-border);
+  border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-md);
   min-width: 0;
 }
@@ -226,20 +226,20 @@
 .ponto-dor {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .ponto-dor i,
 .processo-step {
   color: var(--text-accent);
   font-size: var(--text-sm);
-  margin-top: 2px;
+  margin-top: 0.125rem;
 }
 
 .processo-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 .processo-step {
@@ -258,10 +258,10 @@
 .entrega-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
   background-color: var(--bg-card);
-  border: 1px solid var(--color-border);
+  border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -271,13 +271,13 @@
 
 .tela-card {
   background-color: var(--bg-section);
-  border: 1px solid var(--color-border);
+  border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
 
 .tela-card figcaption {
-  padding: 10px 14px;
+  padding: 0.625rem 0.875rem;
   font-size: var(--text-xs);
   color: var(--text-secondary);
 }
@@ -293,9 +293,9 @@
 }
 
 .projeto-depoimento {
-  padding: 20px 24px;
+  padding: 1.25rem 1.5rem;
   background-color: var(--bg-soft);
-  border-left: 4px solid var(--color-primary);
+  border-left: 0.25rem solid var(--color-primary);
   border-radius: var(--radius-md);
 }
 
@@ -303,16 +303,16 @@
   font-size: var(--text-md);
   font-style: italic;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
   line-height: 1.6;
 }
 
 .sidebar-detalhes {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.25rem;
   position: sticky;
-  top: 90px;
+  top: 5.625rem;
   min-width: 0;
 }
 
@@ -320,13 +320,13 @@
   font-size: var(--text-md);
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 14px;
+  margin-bottom: 0.875rem;
 }
 
 .sidebar-techs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .sidebar-links,
@@ -334,15 +334,15 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .sidebar-links a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
   border-radius: var(--radius-sm);
   background-color: var(--bg-section);
   color: var(--text-primary);
@@ -361,7 +361,7 @@
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .sidebar-info-list > div {
@@ -369,9 +369,9 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--color-border);
+  gap: 0.375rem 0.875rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 0.0625rem solid var(--color-border);
   font-size: var(--text-xs);
 }
 
@@ -392,17 +392,17 @@
 }
 
 .status-dot {
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-primary);
 }
 
 .outros-projetos-section,
 .projeto-pagination {
-  padding-top: 24px;
-  margin-top: 28px;
-  border-top: 1px solid var(--color-border);
+  padding-top: 1.5rem;
+  margin-top: 1.75rem;
+  border-top: 0.0625rem solid var(--color-border);
 }
 
 .outros-projetos-header,
@@ -410,11 +410,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .outros-projetos-header {
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem;
 }
 
 .outros-projetos-header h3 {
@@ -425,14 +425,14 @@
 .outros-projetos-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .pagination-link {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 20px;
+  gap: 0.875rem;
+  padding: 0.875rem 1.25rem;
   background-color: var(--bg-section);
   text-decoration: none;
   color: var(--text-primary);
@@ -460,17 +460,17 @@
   justify-content: flex-end;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 64rem) {
   .content-projetos-detalhes {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 1.5rem;
   }
 
   .sidebar-detalhes {
     position: static;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 1rem;
   }
 
   .graphics-projeto {
@@ -479,18 +479,18 @@
 
   .outros-projetos-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 1rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   #projetosDetalhes {
-    padding-block: 16px 32px;
+    padding-block: 1rem 2rem;
   }
 
   .sidebar-detalhes {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 0.875rem;
   }
 
   .links-button {
@@ -507,11 +507,11 @@
   }
 
   .graphic-projeto {
-    padding: 14px 16px;
+    padding: 0.875rem 1rem;
   }
 
   .graphic-projeto:nth-child(odd) {
-    border-right: 1px solid var(--color-border);
+    border-right: 0.0625rem solid var(--color-border);
   }
 
   .graphic-projeto:nth-child(even) {
@@ -519,7 +519,7 @@
   }
 
   .graphic-projeto:nth-child(-n+2) {
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 0.0625rem solid var(--color-border);
   }
 
   .graphic-projeto:nth-child(n+3) {
@@ -528,11 +528,11 @@
 
   .card-image-project {
     border-radius: var(--radius-md);
-    padding: 6px;
+    padding: 0.375rem;
   }
 
   .imagem-card {
-    max-height: 240px;
+    max-height: 15rem;
   }
 
   .title-informations h3 {
@@ -555,7 +555,7 @@
   }
 
   .projeto-depoimento {
-    padding: 16px 18px;
+    padding: 1rem 1.125rem;
   }
 
   .projeto-depoimento p {
@@ -568,7 +568,7 @@
 
   .outros-projetos-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 0.875rem;
   }
 
   .pagination-link {
@@ -581,7 +581,7 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25rem) {
   .graphics-projeto,
   .processo-grid,
   .resultados-grid {
@@ -590,7 +590,7 @@
 
   .graphic-projeto {
     border-right: none !important;
-    border-bottom: 1px solid var(--color-border) !important;
+    border-bottom: 0.0625rem solid var(--color-border) !important;
   }
 
   .graphic-projeto:last-child {
