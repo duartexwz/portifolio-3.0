@@ -95,6 +95,59 @@
   --text-title-lg: 4rem;
 }
 
+[data-theme="dark"] {
+  /* ===== CORES AJUSTADAS PARA O DARK MODE ===== */
+  --color-primary:       #F03E47; /* Levemente mais vivo para contraste no escuro */
+  --color-primary-dark:  #E11D26;
+  --color-primary-soft:  rgba(225, 29, 38, 0.14); /* Substitui o rosa claro #FDECEE */
+  --color-ink:           #F5F5F7; /* Texto claro principal */
+  --color-gray:          #9CA3AF; /* Texto secundário legível no escuro */
+  --color-muted:         #4B5563;
+  --color-bg:            #12151C; /* Fundo das seções alternadas */
+  --color-surface:       #0D0F14; /* Fundo base da página */
+  --color-surface-dark:  #1A1D24; /* Cards e superfícies elevadas */
+  --color-border:        #232732;
+  --color-border-strong: #323746;
+
+  /* ===== BACKGROUNDS ===== */
+  --bg-page:          #0D0F14;
+  --bg-section:       #12151C;
+  --bg-card:          #1A1D24;
+  --bg-soft:          var(--color-primary-soft);
+  --bg-input:         #1A1D24;
+
+  /* ===== TEXTO ===== */
+  --text-primary:      #F5F5F7;
+  --text-secondary:    #9CA3AF;
+  --text-accent:       #F03E47;
+  --text-accent-hover: #FF6B72;
+
+  /* ===== BOTOES ===== */
+  --btn-primary-bg:              #E11D26;
+  --btn-primary-text:            #FFFFFF;
+  --btn-primary-border:          #E11D26;
+  --btn-primary-hover-bg:        #F03E47;
+  --btn-primary-hover-border:    #F03E47;
+
+  --btn-secondary-bg:            #1A1D24;
+  --btn-secondary-text:          #F5F5F7;
+  --btn-secondary-border:        #323746;
+  --btn-secondary-hover-bg:      rgba(225, 29, 38, 0.16);
+  --btn-secondary-hover-text:    #FF6B72;
+  --btn-secondary-hover-border:  #F03E47;
+
+  --btn-tertiary-bg:             #F5F5F7;
+  --btn-tertiary-text:           #0D0F14;
+  --btn-tertiary-border:         #F5F5F7;
+  --btn-tertiary-hover-bg:       #E11D26;
+  --btn-tertiary-hover-text:     #FFFFFF;
+  --btn-tertiary-hover-border:   #E11D26;
+
+  --btn-light-bg:                #1A1D24;
+  --btn-light-text:              #F5F5F7;
+  --btn-light-hover-bg:          rgba(225, 29, 38, 0.16);
+}
+
 /* ==========================================================================
    RESET E BASE
    ========================================================================== */

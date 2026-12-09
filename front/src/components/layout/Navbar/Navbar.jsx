@@ -50,6 +50,21 @@ function NavBar() {
     const closeMenu = () => setOpenRoute(null);
     const toggleMenu = () => setOpenRoute((prev) => (prev === currentRoute ? null : currentRoute));
 
+    const [darkMode, setDarkMode] = useState(() => {
+        if (typeof window === 'undefined') return false;
+
+        const saved = localStorage.getItem("theme");
+        if (saved) return saved === "dark";
+
+        return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    });
+
+    useEffect(() => {
+        const theme = darkMode ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+    }, [darkMode]);
+
     return (
         <>
             <Section id="nav">
@@ -84,6 +99,19 @@ function NavBar() {
                         >
                             Baixar CV
                         </a>
+                        <button
+                            type="button"
+                            className="theme"
+                            onClick={() => setDarkMode((prev) => !prev)}
+                            aria-label={darkMode ? 'Ativar tema claro' : 'Ativar tema escuro'}
+                            aria-pressed={darkMode}
+                            title={darkMode ? 'Ativar tema claro' : 'Ativar tema escuro'}
+                        >
+                            <i
+                                className={`fa-solid ${darkMode ? 'fa-sun' : 'fa-moon'}`}
+                                aria-hidden="true"
+                            ></i>
+                        </button>
                     </div>
 
                     <button
