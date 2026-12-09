@@ -20,6 +20,7 @@ function Tecnologias({ level = 'h2' }) {
                         level={level}
                         subtitle='TECNOLOGIAS'
                         title='Ferramentas que uso no dia a dia'
+                        description='Stack que domino na prática, de interfaces em React a APIs em Python e bancos de dados PostgreSQL.'
                     />
                 </div>
                 <div className="filtros-tecnologias">
@@ -33,7 +34,7 @@ function Tecnologias({ level = 'h2' }) {
                         </span>
                     ))}
                 </div>
-                <div className="tecnologias" id="tecnologias">
+                <div className="tecnologias" id="tecnologiasGrid">
                     <div className="tech-card">
                         {tecnologiasFiltradas.map((tech) => (
                             <div className="tecnologia-card" key={tech.id}>

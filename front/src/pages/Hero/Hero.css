@@ -3,10 +3,10 @@
 .information-button {
   width: 100%;
   position: relative;
-  height: 70px;
+  height: 4.375rem;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .image-home {
@@ -24,7 +24,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0.625rem;
   cursor: pointer;
   font-weight: 600;
   font-family: var(--font-heading);
@@ -35,51 +35,51 @@
 .projetos {
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
-  border: 1px solid var(--btn-primary-border);
+  border: 0.0625rem solid var(--btn-primary-border);
 }
 
 .contato {
   background-color: var(--btn-secondary-bg);
   color: var(--btn-secondary-text);
-  border: 1px solid var(--btn-secondary-border);
+  border: 0.0625rem solid var(--btn-secondary-border);
 }
 
 .home-contain {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 .informations-home {
   width: 55%;
   min-width: 0;
-  min-height: 540px;
+  min-height: 33.75rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 28px;
+  gap: 1.75rem;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 64rem) {
   .home-contain {
-    gap: 24px;
+    gap: 1.5rem;
   }
 
   .informations-home {
     width: 54%;
     min-height: auto;
-    padding-block: 32px;
+    padding-block: 2rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   .home-contain {
     flex-direction: column-reverse;
     text-align: center;
-    padding-block: 20px 24px;
-    gap: 24px;
+    padding-block: 1.25rem 1.5rem;
+    gap: 1.5rem;
   }
 
   .image-home {
@@ -89,7 +89,7 @@
   .informations-home {
     width: 100%;
     align-items: center;
-    gap: 20px;
+    gap: 1.25rem;
     padding: 0;
   }
 
@@ -107,7 +107,7 @@
     height: auto;
     width: 100%;
     flex-direction: column;
-    gap: 12px;
+    gap: 0.75rem;
   }
 
   .projetos,
@@ -116,7 +116,7 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 23.75rem) {
   .informations-home .section-header h1 {
     font-size: 1.48rem;
   }

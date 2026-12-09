@@ -41,6 +41,7 @@ function Services({ level = 'h2' }) {
                         level={level}
                         subtitle="SERVIÇOS"
                         title="Soluções digitais que transformam ideias em resultados"
+                        description="Do site institucional ao sistema sob medida: soluções que unem performance, design e conversão para o seu negócio."
                     />
                 </div>
                 <div className="services-group" id="servicesGroup">

@@ -5,8 +5,8 @@
 }
 
 .quote-card-container {
-  display: flex; gap: 15px; background-color: var(--color-dark); color: var(--color-border);
-  padding: var(--padding-md); border-radius: 12px; font-family: var(--font-body); font-style: italic;
+  display: flex; gap: 0.9375rem; background-color: var(--color-dark); color: var(--color-border);
+  padding: var(--padding-md); border-radius: 0.75rem; font-family: var(--font-body); font-style: italic;
 }
 
 .quote-icon { margin-bottom: 1.5rem; display: block; }
@@ -15,18 +15,18 @@
 
 .quote-author span { font-size: 0.875rem; color: #a1a1aa; }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
 
   .quote-card-container {
       flex-direction: column;
-      gap: 8px;
-      padding: 18px;
+      gap: 0.5rem;
+      padding: 1.125rem;
     }
 
   .quote-icon {
       margin-bottom: 0.25rem;
-      width: 30px;
-      height: 26px;
+      width: 1.875rem;
+      height: 1.625rem;
     }
 
   .quote-author {

@@ -12,14 +12,14 @@
 .container-tecnologias {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.25rem;
   padding: var(--padding-md) 0;
 }
 
 .tech-card {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 1.125rem;
   padding: var(--padding-xs) 0;
 }
 
@@ -30,9 +30,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 1.375rem;
   cursor: pointer;
-  border: 1px solid var(--btn-secondary-border);
+  border: 0.0625rem solid var(--btn-secondary-border);
   border-radius: var(--radius-md);
   background-color: var(--bg-card);
   transition: var(--ease);
@@ -50,7 +50,7 @@
 .name-tech {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   min-width: 0;
 }
 
@@ -67,8 +67,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
   background-color: var(--bg-dark);
   border-radius: var(--radius-md);
   color: var(--btn-primary-text);
@@ -88,10 +88,10 @@
 }
 
 .load-experience {
-  height: 10px;
+  height: 0.625rem;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .load-experience span {
@@ -102,7 +102,7 @@
 }
 
 .barra {
-  height: 8px;
+  height: 0.5rem;
   background-color: var(--color-muted);
   border-radius: var(--radius-pill);
   overflow: hidden;
@@ -114,22 +114,22 @@
   transition: var(--ease);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 64rem) {
   .tech-card {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 1rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   .container-tecnologias {
-    padding: 16px 0 24px;
-    gap: 14px;
+    padding: 1rem 0 1.5rem;
+    gap: 0.875rem;
   }
 
   .tech-card {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 0.625rem;
     padding: 0;
   }
 
@@ -137,8 +137,8 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 16px;
-    gap: 12px;
+    padding: 0.875rem 1rem;
+    gap: 0.75rem;
   }
 
   .name-tech {
@@ -148,8 +148,8 @@
   }
 
   .name-sigla span {
-    width: 42px;
-    height: 42px;
+    width: 2.625rem;
+    height: 2.625rem;
     font-size: var(--text-xs);
   }
 
@@ -158,12 +158,12 @@
   }
 
   .load-experience {
-    width: 112px;
+    width: 7rem;
     flex-shrink: 0;
   }
 
   .load-experience span {
-    min-width: 32px;
+    min-width: 2rem;
     text-align: right;
   }
 }

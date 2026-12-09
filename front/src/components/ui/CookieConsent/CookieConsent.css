@@ -1,8 +1,8 @@
 .cookie-consent {
   position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
   z-index: 10020;
   display: flex;
   justify-content: center;
@@ -10,16 +10,16 @@
 }
 
 .cookie-consent-inner {
-  width: min(980px, 100%);
+  width: min(61.25rem, 100%);
   background-color: var(--bg-card);
-  border: 1px solid var(--color-border-strong);
+  border: 0.0625rem solid var(--color-border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  padding: 20px 24px;
+  padding: 1.25rem 1.5rem;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 1.5rem;
   pointer-events: auto;
 }
 
@@ -30,12 +30,12 @@
 .cookie-consent-title {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   font-family: var(--font-heading);
   font-size: var(--text-md);
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 
 .cookie-consent-title i {
@@ -46,21 +46,21 @@
   font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.65;
-  max-width: 720px;
+  max-width: 45rem;
 }
 
 .cookie-consent-links {
-  margin-top: 10px;
+  margin-top: 0.625rem;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   font-size: var(--text-xs);
 }
 
 .cookie-consent-links a {
   color: var(--text-accent);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.1875rem;
   font-weight: 600;
 }
 
@@ -71,13 +71,13 @@
 .cookie-consent-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   flex-shrink: 0;
 }
 
 .cookie-btn {
-  min-height: 44px;
-  padding: 10px 20px;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
   font-size: var(--text-sm);
@@ -90,7 +90,7 @@
 .cookie-btn-primary {
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
-  border: 1px solid var(--btn-primary-border);
+  border: 0.0625rem solid var(--btn-primary-border);
 }
 
 .cookie-btn-primary:hover {
@@ -102,7 +102,7 @@
 .cookie-btn-secondary {
   background-color: var(--btn-secondary-bg);
   color: var(--btn-secondary-text);
-  border: 1px solid var(--btn-secondary-border);
+  border: 0.0625rem solid var(--btn-secondary-border);
 }
 
 .cookie-btn-secondary:hover {
@@ -111,18 +111,18 @@
   border-color: var(--btn-secondary-hover-border);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   .cookie-consent {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
   }
 
   .cookie-consent-inner {
     flex-direction: column;
     align-items: stretch;
-    padding: 18px 16px;
-    gap: 16px;
+    padding: 1.125rem 1rem;
+    gap: 1rem;
   }
 
   .cookie-consent-actions {

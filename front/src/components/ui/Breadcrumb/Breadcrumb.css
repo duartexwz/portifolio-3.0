@@ -1,8 +1,8 @@
 /* ================= BREADCRUMB ================= */
 
-.navigation-page { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: var(--text-sm); margin-bottom: 16px; }
+.navigation-page { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: var(--text-sm); margin-bottom: 1rem; }
 
-.breadcrumb-item { display: inline-flex; align-items: center; gap: 8px; }
+.breadcrumb-item { display: inline-flex; align-items: center; gap: 0.5rem; }
 
 .breadcrumb-link { color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
 

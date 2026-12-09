@@ -7,23 +7,23 @@
 .container-faq {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 1.75rem;
   padding: var(--padding-md) 0;
 }
 
 .title-faq {
-  max-width: 760px;
+  max-width: 47.5rem;
 }
 
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
   width: 100%;
 }
 
 .faq-item {
-  border: 1px solid var(--btn-secondary-border);
+  border: 0.0625rem solid var(--btn-secondary-border);
   border-radius: var(--radius-md);
   background-color: var(--bg-card);
   overflow: hidden;
@@ -44,7 +44,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
   padding: var(--padding-md);
   cursor: pointer;
   list-style: none;
@@ -65,8 +65,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   border-radius: 50%;
   background-color: var(--bg-soft);
   color: var(--text-accent);
@@ -88,13 +88,13 @@
   max-width: 88ch;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
   .container-faq {
-    gap: 20px;
+    gap: 1.25rem;
   }
 
   .faq-question {
-    padding: 18px 16px;
+    padding: 1.125rem 1rem;
   }
 
   .faq-question h3 {
@@ -102,7 +102,7 @@
   }
 
   .faq-answer {
-    padding: 0 16px 18px;
+    padding: 0 1rem 1.125rem;
     font-size: 0.9375rem;
   }
 }
